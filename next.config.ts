@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // The idea blob toy is one static page in public/.
+  async rewrites()
+  {
+    return [{ source: "/play", destination: "/play.html" }];
+  },
   // Old pages from the previous site, so links out there keep landing somewhere useful.
   async redirects()
   {
