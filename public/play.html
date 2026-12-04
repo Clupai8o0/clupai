@@ -476,6 +476,17 @@
   let petTravel = 0;    // distance moved in the current stroke
   let lastG = null;
   const hearts = [];
+  // hunting the cursor (owner, 4 Dec): park it somewhere, or hang it up high, and the blob dives out of
+  // sight, pops up right under it with its mouth open and snaps shut. In the middle it chases it around instead.
+  // Mouse only: on a phone the "cursor" is wherever the last tap was.
+  const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const hunt = { phase: "", start: 0, next: performance.now() + 2500 };
+  const still = { x: mouse.x, y: mouse.y, since: performance.now() };
+  let highSince = 0;
+  let overUi = false;
+  let seenPointer = false; // where the cursor is means nothing until it has actually moved
+  let huntOpen = 0;
+  let reachHopAt = 0;
 
   // ---------- conversation ----------
   const bubble = $("bubble");
@@ -706,7 +717,7 @@
   }
   const GRAV = 1500;
   if (qs.has("debug")) {
-    window.__toy = { food, hand, tease, get g() { return lastG; }, get mouse() { return mouse; }, get mouth() { return lastMouth; }, get chomp() { return chomp; }, get emote() { return emoteEl.textContent; }, get grumpy() { return isGrumpy(); }, get pet() { return pet; } };
+    window.__toy = { food, hand, tease, get g() { return lastG; }, get mouse() { return mouse; }, get mouth() { return lastMouth; }, get chomp() { return chomp; }, get emote() { return emoteEl.textContent; }, get grumpy() { return isGrumpy(); }, get pet() { return pet; }, get hunt() { return hunt.phase; } };
   }
   function eat(yoink)
   {
@@ -908,6 +919,13 @@
     const dx = e.clientX - mouse.x;
     mouse.x = e.clientX;
     mouse.y = e.clientY;
+    seenPointer = e.pointerType === "mouse"; // a pen or finger never sets off the ambush
+    overUi = !!(e.target.closest && e.target.closest(".top, a, button, input"));
+    if (Math.hypot(mouse.x - still.x, mouse.y - still.y) > 24) {
+      still.x = mouse.x;
+      still.y = mouse.y;
+      still.since = performance.now();
+    }
     const onBody = onBlob(e.clientX, e.clientY);
     if (onBody && lastG && Math.abs(dx) > 0.5) {
       const dir = Math.sign(dx);
@@ -999,7 +1017,7 @@
     const sl = clamp(S.sleep.x, 0, 1);
     const breath = REDUCED ? 0 : Math.sin(t * 1.7) * 0.014 * (1 - sl) + Math.sin(t * 0.85) * 0.038 * sl;
     const speed = clamp(Math.abs(S.cx.v) / 1600, 0, 0.12);
-    const hs = S.h.x * (1 + breath) * (1 - speed * 0.6);
+    const hs = Math.max(0.002, S.h.x * (1 + breath) * (1 - speed * 0.6)); // never a negative radius when it dives
     const ws = (1 + (1 - S.h.x) * 0.45 - breath * 0.5 + sl * 0.05) * (1 + speed);
     const base = vh + W * 0.04;
     const h = Math.min(W * 0.4, vh * 0.55) * hs;
@@ -1149,7 +1167,65 @@
       hand.press = 0;
       hand.frame = -1;
     }
-    const sleepy = inside && idle > 8 && !petting ? 1 : 0;
+    // the middle of the screen: it keeps trying to reach you. Up high, or parked anywhere else: it hunts.
+    const centre = mouse.x > vw * 0.25 && mouse.x < vw * 0.75 && mouse.y > vh * 0.35 && mouse.y < vh * 0.75;
+    const high = mouse.y < vh * 0.35;
+    highSince = high ? highSince || now : 0;
+    const onIt = onBlob(mouse.x, mouse.y);
+    const free = FINE && !REDUCED && seenPointer && inside && !overUi && !food.active && !chomp && !petting && hand.vis.x <= 0.02 && S.sleep.x < 0.5 && !isGrumpy();
+    const calm = free && talk.mode === "idle" && document.activeElement !== refineIn;
+    if (!hunt.phase && calm && now > hunt.next && !onIt && lastG) {
+      const parked = !centre && now - still.since > 1400 && mouse.y < lastG.top - 30;
+      const hanging = highSince && now - highSince > 2500;
+      if (parked || hanging) {
+        hunt.phase = "dive";
+        hunt.start = now;
+      }
+    }
+    if (hunt.phase === "dive" || hunt.phase === "under" || hunt.phase === "pop") {
+      if (!calm) {
+        hunt.phase = ""; // something else needs it: it just comes back up where it is
+        hunt.next = now + 3000;
+      } else if (hunt.phase === "dive" && (S.h.x < 0.05 || now - hunt.start > 800)) {
+        // out of sight: creep over under the cursor
+        const hw = lastG.rx;
+        S.cx.x = clamp(mouse.x, Math.min(vw / 2, hw * 0.6), Math.max(vw / 2, vw - hw * 0.6));
+        S.cx.v = 0;
+        S.lean.x = S.lean.v = S.jig.x = S.jig.v = 0;
+        hunt.phase = "under";
+        hunt.start = now;
+      } else if (hunt.phase === "under" && now - hunt.start > 300) {
+        // a beat of nothing, then it launches
+        const hw = lastG.rx;
+        S.cx.x = clamp(mouse.x, Math.min(vw / 2, hw * 0.6), Math.max(vw / 2, vw - hw * 0.6));
+        S.h.v += 9;
+        S.eyeScale.v += 12;
+        hunt.phase = "pop";
+        hunt.start = now;
+      } else if (hunt.phase === "pop" && now - hunt.start > 380) {
+        const caught = onBlob(mouse.x, mouse.y) || (lastMouth && Math.hypot(mouse.x - lastMouth.x, mouse.y - lastMouth.y) < lastG.W * 0.2);
+        S.h.v -= 2.6;
+        if (caught) {
+          S.blush.v += 6;
+          chewUntil = now + 700;
+        }
+        showEmote(caught ? pick(["got you ._.", "nom.", "mine now."]) : pick(["so close.", "next time.", "you're fast.", "hmph. missed."]), 0);
+        hunt.phase = "snap";
+        hunt.start = now;
+      }
+    } else if (hunt.phase === "snap" && now - hunt.start > 700) {
+      hunt.phase = "";
+      hunt.next = now + 4000;
+      still.since = now; // it has to sit still again before the next try
+      highSince = high ? now : 0;
+    }
+    huntOpen = hunt.phase === "pop" ? 1 : 0;
+    const reaching = !hunt.phase && calm && centre && !onIt; // not while it talks or you type
+    if (reaching && now > reachHopAt) {
+      S.h.v += 2.2; // a little jump toward it
+      reachHopAt = now + 650 + Math.random() * 550;
+    }
+    const sleepy = inside && idle > (reaching ? 20 : 8) && !petting ? 1 : 0;
     const drowsy = inside ? clamp((idle - 4) / 4, 0, 1) : 0;
     // small glances around while the cursor sits still
     if (idle > 1.5 && idle < 8 && now > glance.next) {
@@ -1165,13 +1241,16 @@
     // a treat in the air: scoot under it
     const chaseX = flying ? clamp(food.aimX != null ? food.aimX : food.x, halfW * 0.5, vw - halfW * 0.5) : null;
     // lazy on purpose: it ambles after the cursor instead of snapping to it (owner, 4 Dec)
-    step(S.cx, flying ? chaseX : inside ? cxTarget : S.cx.x, flying ? 70 : 7, flying ? 13 : 5, dt);
+    // reaching: it shuffles about under the cursor rather than sitting still
+    const reachX = reaching ? clamp(cxTarget + Math.sin(t * 1.9) * halfW * 0.3, halfW * 0.6, vw - halfW * 0.6) : cxTarget;
+    const cxGoal = flying ? chaseX : hunt.phase ? S.cx.x : inside ? reachX : S.cx.x;
+    step(S.cx, cxGoal, flying ? 70 : reaching ? 10 : 7, flying ? 13 : 5, dt);
 
     const geoPrev = blobGeometry(t);
     const W = geoPrev.W;
     const rel = clamp(((flying ? food.x : mouse.x) - geoPrev.cx) / (W * 0.7), -1, 1);
     // lean toward the cursor, but drag behind when moving fast
-    const leanTarget = rel * W * 0.12 - S.cx.v * 0.06;
+    const leanTarget = hunt.phase === "dive" || hunt.phase === "under" ? 0 : rel * W * (reaching ? 0.18 : 0.12) - S.cx.v * 0.06;
     const sl = clamp(S.sleep.x, 0, 1);
     // asleep: slow side-to-side rock instead of leaning at the cursor
     const rock = REDUCED ? 0 : Math.sin(t * 0.42) * W * 0.035;
@@ -1191,6 +1270,14 @@
     hTarget -= isGrumpy() ? 0.06 : 0;
     if (now < hideUntil) {
       hTarget = 0.6; // booped too much: ducks down
+    }
+    if (reaching) {
+      hTarget += 0.12;
+    }
+    if (hunt.phase === "dive" || hunt.phase === "under") {
+      hTarget = -0.12; // gone
+    } else if (hunt.phase === "pop") {
+      hTarget = 1.5; // as tall as it gets, still only half out
     }
     step(S.h, hTarget, 150, 11, dt);
 
@@ -1428,10 +1515,11 @@
     let md;
     let mouthFill = "none";
     const mo = clamp(S.mouthOpen.x, 0, 1.2);
-    if (chomp && chompOpen > 0.05) {
-      // wide open for the bite
-      const tw = r * (0.6 + chompOpen * 1.1);
-      const th2 = r * (0.3 + chompOpen * 1.3);
+    if ((chomp && chompOpen > 0.05) || huntOpen > 0.05) {
+      // wide open for the bite (a treat, or the cursor)
+      const open = chomp ? chompOpen : huntOpen;
+      const tw = r * (0.6 + open * 1.1);
+      const th2 = r * (0.3 + open * 1.3);
       md = `M ${mx - tw} ${my} a ${tw} ${th2} 0 1 0 ${tw * 2} 0 a ${tw} ${th2} 0 1 0 ${-tw * 2} 0`;
       el.mouth.setAttribute("stroke-width", r * 0.5);
       mouthFill = INK;
