@@ -100,9 +100,10 @@ function buildStage(scope, dot, phone)
   const under = (sel) => qs(sel).getBoundingClientRect().bottom - stageRect.top;
   const room = sh - below;
   const fitW = (sw - 2 * marginX) / W.width;
-  // A phone always gets the word at full width, on one line.
+  // A phone gets the word at full width, on one line, unless the screen is too short: then it shrinks to stay
+  // under the copy (an iPhone SE with Safari's bars shows ~550px, and the full-width word sat on the button).
   const fitH = phone
-    ? fitW
+    ? (room - PHONE_LABEL - under(".hero-sub") - 20) / (W.bottom - W.top)
     : Math.min(
       (room - under(".hero-top h1") - 24) / (W.bottom - W.top),
       (room - under(".hero-top h1") - 12 - 85) / (W.bottom + 8),
@@ -189,7 +190,7 @@ function buildStage(scope, dot, phone)
   // Its label sits over the c, beside the l. On a phone it's under the word.
   now.style.setProperty("--wu", `${s0}px`);
   if (phone) {
-    gsap.set(now, { left: x0, bottom: below, width: W.width * s0 * 0.75 });
+    gsap.set(now, { left: x0, bottom: below, width: (sw - 2 * marginX) * 0.75 });
   } else {
     gsap.set(now, { left: x0, bottom: sh - (y0 - 8 * s0), width: (L.x - 10) * s0 });
   }
