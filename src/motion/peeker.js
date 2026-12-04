@@ -421,9 +421,11 @@ export function makePeeker()
       if (form) {
         this.watchForm(now);
       }
-      const rx = clamp(vw * 0.05, 46, 68);
+      // Phones get a smaller blob tucked closer to the edge, so it doesn't sit on the page's text.
+      const phone = vw < 600;
+      const rx = phone ? 30 : clamp(vw * 0.05, 46, 68);
       const ry = rx * 0.92;
-      const cx = 26 + rx;
+      const cx = (phone ? 12 : 26) + rx;
       const scrolling = now - lastScroll < 700 || now - this.enterAt < 500;
       const bodyTop = vh - this.vis.x;
       const over = mouse.inside && mouse.x < cx + rx + 10 && mouse.y > bodyTop - 16 && mouse.x > 0;
