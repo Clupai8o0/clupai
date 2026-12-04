@@ -16,6 +16,7 @@ const COLUMNS = [
     h: "Start",
     items: [
       { label: "Build Risk Check", href: "/start" },
+      { label: "Get an app idea", href: "/play" },
       { label: "Contact", href: "/contact" },
       { label: "hello@clupai.com", href: "mailto:hello@clupai.com" },
     ],
@@ -31,7 +32,8 @@ const COLUMNS = [
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode })
 {
-  if (href.startsWith("/")) {
+  // /play is a static page outside the app, so it needs a full page load.
+  if (href.startsWith("/") && href !== "/play") {
     return <Link href={href}>{children}</Link>;
   }
   return (

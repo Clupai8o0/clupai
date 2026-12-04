@@ -10,6 +10,8 @@ import { encodeAnswers, questions } from "@/lib/risk-check";
 import { track } from "@/lib/track";
 
 const SAVE_KEY = "clupai-risk-check";
+const IDEA_KEY = "clupai-risk-idea";
+const IDEA_MAX = 300;
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const ADVANCE_MS = 140;
 // With motion on, the block has to land and the question has to leave first.
@@ -31,6 +33,40 @@ function answerFromLink(saved: Progress): Progress
     return saved;
   }
   return { answers: [picked], step: 1 };
+}
+
+// The idea toy at /play links here with ?idea=<text>. It rides along to the details step and on to us.
+function cleanIdea(raw: string): string
+{
+  return raw.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, IDEA_MAX);
+}
+
+// null: no idea came with this check. A string (even empty, once they clear it) is theirs to edit.
+function ideaFromLink(): string | null
+{
+  const params = new URLSearchParams(window.location.search);
+  const fromLink = cleanIdea(params.get("idea") ?? "");
+  if (params.has("idea")) {
+    // Taken once. A refresh must not bring back text they've since edited or cleared.
+    params.delete("idea");
+    const rest = params.toString();
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
+  }
+  try {
+    if (fromLink) {
+      window.sessionStorage.setItem(IDEA_KEY, fromLink);
+      return fromLink;
+    }
+    const kept = window.sessionStorage.getItem(IDEA_KEY);
+    // A check finished somewhere else cleared the progress. Its idea goes with it.
+    if (kept !== null && window.localStorage.getItem(SAVE_KEY) === null) {
+      window.sessionStorage.removeItem(IDEA_KEY);
+      return null;
+    }
+    return kept === null ? null : kept.slice(0, IDEA_MAX);
+  } catch {
+    return fromLink || null;
+  }
 }
 
 function loadProgress(): Progress
@@ -61,6 +97,7 @@ function Flow({ restore }: { restore: boolean })
   const [picked, setPicked] = useState<number | null>(null);
   const [moved, setMoved] = useState(false);
   const [sending, setSending] = useState(false);
+  const [idea, setIdea] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
   const advance = useRef<number | undefined>(undefined);
@@ -73,6 +110,7 @@ function Flow({ restore }: { restore: boolean })
     if (restore) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- the address bar is outside React, and a layout effect paints no wrong question first.
       setProgress(answerFromLink);
+      setIdea(ideaFromLink());
     }
   }, [restore]);
 
@@ -97,6 +135,16 @@ function Flow({ restore }: { restore: boolean })
     window.scrollTo(0, 0);
     headingRef.current?.focus({ preventScroll: true });
   }, [step]);
+
+  // Edits live here, not in Details, so Back and a reload keep them.
+  const editIdea = useCallback((value: string) => {
+    setIdea(value);
+    try {
+      window.sessionStorage.setItem(IDEA_KEY, value);
+    } catch {
+      // It still goes with this submit. It just won't survive a refresh.
+    }
+  }, []);
 
   // The ref locks straight away. State wouldn't: two key presses can land before a render.
   const choose = useCallback((index: number) => {
@@ -185,15 +233,23 @@ function Flow({ restore }: { restore: boolean })
           onDone={(path) => {
             try {
               window.localStorage.removeItem(SAVE_KEY);
+              window.sessionStorage.removeItem(IDEA_KEY);
             } catch {
               // Nothing to clear.
             }
             router.push(path);
           }}
           code={code}
+          idea={idea}
+          onIdea={editIdea}
         />
       ) : (
         <div key={step} className={`f-body f-live${picked === null ? "" : " is-leaving"}`}>
+          {step === 0 && idea ? (
+            <p className="f-idea">
+              Your idea: <q>{idea}</q>
+            </p>
+          ) : null}
           {step === 0 ? (
             <p className="f-intro">
               It takes about two minutes. At the end you get a score out of 100 and your three biggest risks, each with
@@ -254,11 +310,15 @@ function NoScriptCheck()
 
 function Details({
   code,
+  idea,
+  onIdea,
   headingRef,
   onSending,
   onDone,
 }: {
   code: string;
+  idea: string | null;
+  onIdea: (value: string) => void;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   onSending: (sending: boolean) => void;
   onDone: (path: string) => void;
@@ -302,6 +362,7 @@ function Details({
           email,
           phone,
           website,
+          ...(idea && cleanIdea(idea) ? { idea: cleanIdea(idea) } : {}),
           ...(SITE_KEY ? { turnstileToken: token } : {}),
         }),
       });
@@ -362,6 +423,19 @@ function Details({
               onChange={(e) => setPhone(e.target.value)}
             />
           </div>
+          {idea !== null ? (
+            <div className="field f-wide">
+              <label htmlFor="rc-idea">Your idea (edit it if you like)</label>
+              <input
+                id="rc-idea"
+                name="idea"
+                autoComplete="off"
+                maxLength={IDEA_MAX}
+                value={idea}
+                onChange={(e) => onIdea(e.target.value)}
+              />
+            </div>
+          ) : null}
           <div className="hp" aria-hidden="true">
             <label htmlFor="rc-website">Website</label>
             <input

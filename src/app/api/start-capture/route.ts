@@ -36,7 +36,7 @@ function internalRow(k: string, v: string): string
   </tr>`;
 }
 
-function internalHtml(lead: { name: string; email: string; phone: string }, result: Result): string
+function internalHtml(lead: { name: string; email: string; phone: string; idea: string }, result: Result): string
 {
   const risks = result.risks.map((r) => `<li style="margin-bottom:6px;">${escHtml(r.title)}</li>`).join("");
   return `
@@ -48,6 +48,7 @@ function internalHtml(lead: { name: string; email: string; phone: string }, resu
     ${internalRow("Name", `<strong>${escHtml(lead.name)}</strong>`)}
     ${internalRow("Email", `<a href="mailto:${escHtml(lead.email)}">${escHtml(lead.email)}</a>`)}
     ${lead.phone ? internalRow("Mobile", `<a href="tel:${escHtml(lead.phone)}">${escHtml(lead.phone)}</a>`) : ""}
+    ${lead.idea ? internalRow("Idea (from /play)", escHtml(lead.idea)) : ""}
   </table>
   <table style="width:100%;border-collapse:collapse;margin-bottom:24px;">
     ${result.answers.map((a) => internalRow(a.question, escHtml(a.answer))).join("")}
@@ -150,6 +151,8 @@ export async function POST(request: NextRequest)
   const name = text(body.name, 120);
   const email = text(body.email, 254);
   const phone = text(body.phone, 40);
+  // From the idea toy at /play. Optional, one line.
+  const idea = text(body.idea, 300).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ");
 
   if (!indexes) {
     return NextResponse.json({ error: "Those answers aren’t valid" }, { status: 400 });
@@ -183,6 +186,7 @@ export async function POST(request: NextRequest)
           `👤 ${tgEsc(name)}`,
           `✉️ ${tgEsc(email)}`,
           phone ? `📞 ${tgEsc(phone)}` : null,
+          idea ? `💡 ${tgEsc(idea)}` : null,
         ]
           .filter((line) => line !== null)
           .join("\n"),
@@ -205,6 +209,7 @@ export async function POST(request: NextRequest)
       `✉️ ${tgEsc(email)}`,
       phone ? `📞 ${tgEsc(phone)}` : null,
       `🧭 Decides: ${tgEsc(decider)}`,
+      idea ? `💡 ${tgEsc(idea)}` : null,
       "",
       ...result.answers.map((a) => `• ${tgEsc(a.answer)}`),
     ]
@@ -229,7 +234,7 @@ export async function POST(request: NextRequest)
       to: TO,
       replyTo: email,
       subject: `${result.qualified ? "Qualified" : "Under A$10k"} · ${name} · ${result.score}/100`,
-      html: internalHtml({ name, email, phone }, result),
+      html: internalHtml({ name, email, phone, idea }, result),
     }),
     resend.emails.send({
       from: FROM,

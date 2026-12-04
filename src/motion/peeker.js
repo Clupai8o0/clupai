@@ -264,17 +264,40 @@ export function makePeeker()
   }
 
   const bubble = mk("div", { class: "mv-bubble", "aria-live": "polite" }, document.body, true);
-  const talk = { pop: spring(0), until: 0, at: null };
-  function say(text, ms = 2200)
+  const talk = { pop: spring(0), until: 0, at: null, menu: false };
+  // A line can carry links. Only then can the bubble be pressed, and only while it's up.
+  function say(text, ms = 2200, links = null)
   {
     bubble.textContent = text;
+    talk.menu = !!links;
+    bubble.classList.toggle("mv-menu", talk.menu);
+    if (links) {
+      const row = mk("span", { class: "mv-go" }, bubble, true);
+      for (const l of links) {
+        const a = mk("a", { href: l.href, tabindex: "-1" }, row, true);
+        a.textContent = l.text;
+      }
+    }
     talk.until = performance.now() + ms;
     talk.pop.v += 7;
   }
+  const menuUp = () => talk.menu && performance.now() < talk.until;
+  // Reading the menu keeps it open. Leaving gives a moment to come back.
+  bubble.addEventListener("pointerenter", () => {
+    if (menuUp()) {
+      talk.until = Infinity;
+    }
+  });
+  bubble.addEventListener("pointerleave", () => {
+    if (talk.menu && talk.until === Infinity) {
+      talk.until = performance.now() + 1400;
+    }
+  });
   function placeBubble(dt, now)
   {
     step(talk.pop, now < talk.until && talk.at ? 1 : 0, 170, 15, dt);
     const p = clamp(talk.pop.x, 0, 1.3);
+    bubble.classList.toggle("mv-live", menuUp() && !!talk.at);
     if (p < 0.01 || !talk.at) {
       bubble.style.opacity = 0;
       return;
@@ -331,7 +354,15 @@ export function makePeeker()
             say(FORM_POKE[this.pokes++ % FORM_POKE.length], 1600);
             return;
           }
-          const link = [...document.querySelectorAll("a, button")].find((a) => /build risk check/i.test(a.textContent));
+          // First tap: a choice. Tapping again while it's up keeps the old shortcut to the check.
+          if (!menuUp()) {
+            say("hi ._. what are we doing?", 5000, [
+              { text: "Build Risk Check →", href: "/start" },
+              { text: "play with me", href: "/play" },
+            ]);
+            return;
+          }
+          const link = [...document.querySelectorAll("a, button")].find((a) => !bubble.contains(a) && /build risk check/i.test(a.textContent));
           if (link) {
             setTimeout(() => link.click(), 220);
           } else {
@@ -433,7 +464,7 @@ export function makePeeker()
       const target = away ? -ry * 0.35 : scrolling ? -6 : ry * lerp(0.82, 1.22, this.hov.x);
       step(this.vis, target, away ? 210 : scrolling ? 160 : 90, away ? 24 : scrolling ? 22 : 11, dt);
       step(this.sq, 0, 260, 12, dt);
-      if (this.hov.x > 0.6 && !this.said && !form) {
+      if (this.hov.x > 0.6 && !this.said && !form && !menuUp()) {
         this.said = true;
         say("Try the Build Risk Check", 2600);
       }

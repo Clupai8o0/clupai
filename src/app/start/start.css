@@ -160,6 +160,24 @@ html.m .f-tower {
   letter-spacing: -0.018em;
 }
 
+/* The idea someone brought from the toy at /play. */
+.f-idea {
+  max-width: 40rem;
+  margin-bottom: 1.6vh;
+  color: #8b8b86;
+  font-size: 17px;
+  line-height: 1.35;
+
+  & q {
+    color: var(--paper);
+    font-weight: 500;
+  }
+}
+
+html.m .f-idea {
+  max-width: 62vw;
+}
+
 .f-q {
   overflow: hidden;
   margin-bottom: 5vh;
