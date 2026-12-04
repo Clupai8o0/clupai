@@ -1164,7 +1164,8 @@
     const cxTarget = clamp(mouse.x, Math.min(vw / 2, halfW * 0.6), Math.max(vw / 2, vw - halfW * 0.6));
     // a treat in the air: scoot under it
     const chaseX = flying ? clamp(food.aimX != null ? food.aimX : food.x, halfW * 0.5, vw - halfW * 0.5) : null;
-    step(S.cx, flying ? chaseX : inside ? cxTarget : S.cx.x, flying ? 70 : 16, flying ? 13 : 7, dt);
+    // lazy on purpose: it ambles after the cursor instead of snapping to it (owner, 4 Dec)
+    step(S.cx, flying ? chaseX : inside ? cxTarget : S.cx.x, flying ? 70 : 7, flying ? 13 : 5, dt);
 
     const geoPrev = blobGeometry(t);
     const W = geoPrev.W;
@@ -1176,7 +1177,7 @@
     const rock = REDUCED ? 0 : Math.sin(t * 0.42) * W * 0.035;
     // purr: a fine shiver once it is really enjoying it
     const purr = !REDUCED && pet > 0.8 ? Math.sin(t * 46) * W * 0.004 * (pet - 0.8) * 2 : 0;
-    step(S.lean, leanTarget * (1 - sl) + rock * sl + purr, 110, 13, dt);
+    step(S.lean, leanTarget * (1 - sl) + rock * sl + purr, 60, 11, dt);
     step(S.jig, S.lean.x, 38, 3.2, dt);
 
     // height: stretch up toward a high cursor, sink when sleepy or the cursor leaves
