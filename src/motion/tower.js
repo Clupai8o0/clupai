@@ -67,8 +67,8 @@ export function buildHow(scope, phone)
       trigger: howEl,
       pin: true,
       start: "top top",
-      end: () => `+=${vh() * 3.3}`,
-      scrub: true,
+      end: () => `+=${vh() * (phone ? 2.5 : 3.3)}`,
+      scrub: phone ? 0.3 : true,
       onUpdate(self) {
         if (missed && self.progress < 0.86) {
           resetMiss();

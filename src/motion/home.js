@@ -301,8 +301,10 @@ function buildStage(scope, dot, phone)
       pin: true,
       anticipatePin: 1,
       start: "top top",
-      end: () => `+=${vh() * 4.4}`,
-      scrub: true,
+      // A phone gets a shorter hold: 4.4 screens of swiping felt like the page was stuck.
+      end: () => `+=${vh() * (phone ? 3 : 4.4)}`,
+      // iOS sends scroll in uneven steps during a flick; a short catch-up hides them.
+      scrub: phone ? 0.3 : true,
       onUpdate(self) {
         nav.classList.toggle("has-btn", self.progress > 0.015);
         const lock = self.progress > 0.003;
@@ -361,12 +363,12 @@ function buildStage(scope, dot, phone)
 }
 
 // ---------------------------------------------------------------- the promise, filling in word by word
-function buildPromise()
+function buildPromise(phone)
 {
   const fw = qa("#promise-t .fw");
   gsap.set(".chip-bg", { scaleX: 0, transformOrigin: "0% 50%" });
   const promiseTl = gsap.timeline({
-    scrollTrigger: { trigger: "#promise", pin: true, start: "top top", end: () => `+=${vh() * 1.25}`, scrub: true },
+    scrollTrigger: { trigger: "#promise", pin: true, start: "top top", end: () => `+=${vh() * (phone ? 0.9 : 1.25)}`, scrub: phone ? 0.3 : true },
   });
   fw.forEach((w, i) => {
     const onYellow = !!w.closest(".c-y");
@@ -869,7 +871,7 @@ export function init(scope, core)
     dot.state.y = -80;
   }
   dot.colour(YELLOW, INK);
-  const promiseTl = buildPromise();
+  const promiseTl = buildPromise(phone);
   const howTl = buildHow(scope, phone);
   const toys = buildToys(scope, phone);
   buildNavThemes(scope, stage);

@@ -2136,49 +2136,60 @@ html.m .home {
       bottom: 86px;
     }
 
+    /* King Double Glazing and Krishnaveni stack as a column on phones. Fixed spots overlapped once the
+       browser bars took their share of the height (an iPhone shows ~660px of an 844px screen). The picture
+       gives up height first; the text never sits on it. */
+    & .ch-kdg,
+    & .ch-school {
+      display: flex;
+      flex-direction: column;
+      padding: 70px 16px 22px;
+    }
+
+    & .ch-kdg > *,
+    & .ch-school > * {
+      position: relative;
+      inset: auto;
+      width: auto;
+      flex: none;
+    }
+
     & .kd-name {
-      left: 13px;
-      top: 70px;
+      margin-left: -3px;
     }
 
     & .kd-film {
-      left: 16px;
-      right: 16px;
-      width: auto;
-      top: calc(70px + 33vw + 14px);
-      bottom: auto;
+      flex: 0 1 auto;
+      min-height: 72px;
+      margin-top: 14px;
     }
 
     & .kd-num {
-      left: 16px;
-      bottom: auto;
-      top: calc(70px + 33vw + 14px + 64.4vw + 16px);
+      margin-top: 16px;
     }
 
     & .kd-side {
-      left: 16px;
-      right: 16px;
-      bottom: 22px;
       display: block;
-    }
-
-    & .sc-pic {
-      left: 0;
-      top: calc(70px + 40vw);
-      bottom: auto;
-      height: 100vw;
+      margin-top: auto;
+      padding-top: 16px;
     }
 
     & .sc-name {
-      left: 13px;
-      top: 70px;
+      order: 0;
+      margin-left: -3px;
+    }
+
+    & .sc-pic {
+      order: 1;
+      flex: 0 1 100vw;
+      min-height: 96px;
+      margin: 14px -16px 0;
     }
 
     & .sc-copy {
-      left: 16px;
-      right: 16px;
-      width: auto;
-      bottom: 22px;
+      order: 2;
+      margin-top: auto;
+      padding-top: 16px;
     }
 
     & .promise {
