@@ -260,7 +260,7 @@ export const cases: CaseStudy[] = [
     line: "Pick a patch of sky and watch it change, in real pictures from a NASA space telescope.",
     when: "Nov 2026",
     took: "One weekend",
-    status: "Live",
+    status: "Archived, still live",
     url: { href: "https://slowsky.clupai.com", label: "slowsky.clupai.com" },
     picture: {
       src: "/work/slowsky/hero.webp",
@@ -270,7 +270,7 @@ export const cases: CaseStudy[] = [
       { k: "Built", v: "In one weekend, 14 and 15 November 2026, for the NASA Space Apps Challenge" },
       { k: "Data", v: "Real pictures from NASA’s SPHEREx space telescope, read from NASA’s public archive" },
       { k: "Sources", v: "147 claims on the page and in its notes, each matched to a source" },
-      { k: "Now", v: "Live and open source. Entered in the challenge on 15 Nov 2026" },
+      { k: "Now", v: "Archived in December 2026, so no more updates. The page stays live and the code stays open source" },
     ],
     problem: [
       "NASA’s SPHEREx telescope photographs the whole sky in infrared light, again and again, and the pictures are public. Seeing how one spot changed still means finding the right files, picking pictures taken in the same colour of light and lining them up.",
