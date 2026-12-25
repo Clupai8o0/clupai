@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
 };
 
-const UPDATED = "4 November 2026";
+const UPDATED = "26 December 2026";
 
 const sections: LegalSection[] = [
   {
@@ -37,7 +37,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          The site is operated by Sam Limbu trading as clupai (
+          The site is operated by Samridh Limbu trading as clupai (
           <strong>&ldquo;clupai&rdquo;</strong>,{" "}
           <strong>&ldquo;we&rdquo;</strong>, <strong>&ldquo;us&rdquo;</strong>{" "}
           or <strong>&ldquo;our&rdquo;</strong>), a software company based in
@@ -48,7 +48,7 @@ const sections: LegalSection[] = [
             <strong>ABN:</strong> 56 228 849 452
           </li>
           <li>
-            <strong>Location:</strong> Brunswick, Victoria, Australia
+            <strong>Location:</strong> Melbourne, Victoria, Australia
           </li>
           <li>
             <strong>Contact:</strong>{" "}

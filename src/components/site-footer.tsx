@@ -69,7 +69,7 @@ export default function SiteFooter()
         ))}
       </div>
       <div className="site-ft-base">
-        <span>© 2026 Sam Limbu · trading as clupai</span>
+        <span>© 2026 Samridh Limbu · trading as clupai</span>
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
         <a className="site-ft-up" href="#main">Back to top</a>

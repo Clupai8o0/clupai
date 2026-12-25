@@ -5,12 +5,16 @@ import LegalPage, { type LegalSection } from "@/components/legal-page";
 export const metadata: Metadata = {
   title: { absolute: "Privacy Policy · clupai" },
   description:
-    "How clupai, a software company in Melbourne, collects, uses and protects your personal information. Written to follow the Australian Privacy Principles.",
+    "How clupai, a software company in Melbourne, collects, uses and protects personal information, on this site and in client projects. Written to follow the Australian Privacy Principles.",
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "4 November 2026";
+const UPDATED = "26 December 2026";
 
+// Every claim here was checked against the code or a recorded decision on 26 Dec 2026.
+// Change this page in the same commit as anything that changes what the site collects or who receives it.
+// Text that follows a closing tag and contains an entity (&rsquo;) loses its leading space when built,
+// so those spots end the tag's line with {" "}.
 const sections: LegalSection[] = [
   {
     id: "who-we-are",
@@ -18,18 +22,18 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          This site, <strong>clupai.com</strong>, is operated by Sam Limbu
+          This site, <strong>clupai.com</strong>, is operated by Samridh Limbu
           trading as clupai (<strong>&ldquo;clupai&rdquo;</strong>,{" "}
           <strong>&ldquo;we&rdquo;</strong>, <strong>&ldquo;us&rdquo;</strong>{" "}
           or <strong>&ldquo;our&rdquo;</strong>), a software company based in
-          Brunswick, Victoria, Australia.
+          Melbourne, Australia.
         </p>
         <ul>
           <li>
             <strong>ABN:</strong> 56 228 849 452
           </li>
           <li>
-            <strong>Location:</strong> Brunswick, Victoria, Australia
+            <strong>Location:</strong> Melbourne, Victoria, Australia
           </li>
           <li>
             <strong>Contact:</strong>{" "}
@@ -37,11 +41,39 @@ const sections: LegalSection[] = [
           </li>
         </ul>
         <p>
-          We respect your privacy. This policy explains what personal
-          information we collect, why we collect it, how we use and protect it,
-          and the choices you have. We handle personal information in line with
-          the Australian Privacy Principles (APPs) under the Privacy Act 1988
-          (Cth).
+          We&rsquo;re a small business, so parts of the Privacy Act 1988 (Cth)
+          may not strictly apply to us. We&rsquo;ve chosen to handle personal
+          information in line with the Australian Privacy Principles (APPs)
+          anyway. This policy explains what we collect, why, who sees it and the
+          choices you have.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "what-this-covers",
+    heading: "What this policy covers",
+    body: (
+      <>
+        <p>It applies when:</p>
+        <ul>
+          <li>
+            you visit clupai.com, take the Build Risk Check, book a call or
+            email us;
+          </li>
+          <li>you&rsquo;re a client of ours, or you work for one;</li>
+          <li>
+            your information is inside a system we build or work on for a
+            client;
+          </li>
+          <li>you work with us as a contractor.</li>
+        </ul>
+        <p>
+          The products we link to from our{" "}
+          <Link href="/products">products page</Link>{" "}
+          run on their own sites. This policy doesn&rsquo;t cover them. If you
+          work with us through Upwork, Upwork&rsquo;s own privacy policy covers
+          what happens on its platform.
         </p>
       </>
     ),
@@ -51,33 +83,97 @@ const sections: LegalSection[] = [
     heading: "Information we collect",
     body: (
       <>
-        <h3>Information you give us</h3>
         <p>
-          When you take the Build Risk Check, book a call or email us, we
-          collect the details you choose to provide. That can include your name,
-          email address, mobile number and the content of your message.
+          You choose what to give us. The check asks for a name and an email
+          address before it shows your result, and we need both to email it to
+          you or to book a call.
         </p>
-        <h3>Build Risk Check answers</h3>
+        <h3>The Build Risk Check</h3>
         <p>
-          The check asks about what you&rsquo;re building, how far along it is,
-          who&rsquo;s building it, your budget range and who makes the decision.
-          We use your answers to work out your result and to prepare if you book
-          a call. Your answers are also held in a code in your result link, so
-          anyone you share that link with can see the result.
+          The check asks what you&rsquo;re building, how far along it is,
+          who&rsquo;s building it, whether you have a fixed price and date, what
+          a three-month delay would mean, who is waiting for it, who decides and
+          what you&rsquo;ve set aside for it. To send your result we ask for
+          your name and email address, and a mobile number if you want to give
+          one. If you arrived from the idea toy at <a href="/play">/play</a>,
+          the one-line idea you made there comes with it, and you can edit or
+          clear it before you send.
+        </p>
+        <p>
+          The check works out your score, and whether it offers you a call,
+          automatically from your answers. Whatever it says, you can email us
+          instead.
+        </p>
+        <p>
+          Your answers are also held in a code in the address of your result
+          page, so anyone you share that link with can see the result.
         </p>
         <h3>Bookings</h3>
         <p>
-          When you book a call, our scheduling provider collects the details you
-          enter, such as your name, email, the time you choose and any notes you
-          add.
+          When you book a call, we and our scheduling provider collect your
+          name, your email address and the time you chose, along with the
+          project type and budget range from your check. A mobile number is
+          optional, and we don&rsquo;t pass it to the scheduling provider.
+        </p>
+        <h3>Emails and calls</h3>
+        <p>
+          We keep the emails you send us and may take notes on a call. We
+          don&rsquo;t record calls without asking you first.
+        </p>
+        <h3>Clients and contractors</h3>
+        <p>
+          If you become a client, we hold what we need to work with you and
+          invoice you: names and contact details, business details such as an
+          ABN and billing address, the agreement, and records of invoices and
+          payments. For contractors we hold contact details, an ABN, invoices
+          and the bank details needed to pay them. We don&rsquo;t see or store
+          card numbers.
         </p>
         <h3>Information collected automatically</h3>
         <p>
           When you visit the site, we and our analytics providers collect
-          standard technical information, including pages viewed, the pages that
-          referred you, your approximate location derived from your IP address,
-          your device and browser type, and similar usage data. We use this to
-          understand how the site is used and to keep it fast and reliable.
+          standard technical information: pages viewed, the page that referred
+          you, your approximate location worked out from your IP address, and
+          your device and browser type. They also receive the address of each
+          page you view. The address of a result page includes the code for
+          your answers, and a link from the idea toy includes the idea text, so
+          those providers can receive them too. We don&rsquo;t put your name or
+          contact details in a page address that reaches them.
+        </p>
+        <p>
+          When you submit a form, we use your IP address for a short time to
+          limit repeat submissions. The Build Risk Check also runs a bot test,
+          Cloudflare Turnstile, which looks at your IP address and signals from
+          your browser.
+        </p>
+        <h3>Saved in your browser</h3>
+        <p>
+          The check saves your progress in your browser so you can pick up where
+          you left off. Once you send it, the name, email address and mobile
+          number you entered are kept for that browser tab so the booking form
+          arrives filled in. For that tab we also keep the idea from the toy and
+          whether you closed the check prompt. Clearing the site&rsquo;s data in
+          your browser removes all of it.
+        </p>
+        <p>
+          If the check offers you a call, the link in your results email carries
+          your name and email address, so the booking form is filled in when you
+          open it. They sit in a part of the link that browsers don&rsquo;t send
+          to a server. Anyone you forward that email or link to will see them.
+        </p>
+        <h3>From other sources</h3>
+        <p>
+          If we meet through Upwork, we see your Upwork profile, your job post
+          and our messages there. Someone may refer you to us. We may also hold
+          business contact details taken from public sources, such as a
+          business&rsquo;s listing or its own website, for example to prepare
+          for a conversation with you. We don&rsquo;t buy contact lists.
+        </p>
+        <h3>Sensitive information</h3>
+        <p>
+          We don&rsquo;t ask for sensitive information, such as health details,
+          and we ask you not to send it through our forms. If a project involves
+          it, we agree in writing how it will be handled before we touch it.
         </p>
       </>
     ),
@@ -91,12 +187,14 @@ const sections: LegalSection[] = [
         <ul>
           <li>prepare and send your Build Risk Check result;</li>
           <li>respond to your enquiry and prepare for your call;</li>
-          <li>deliver and manage the services you engage us for;</li>
+          <li>scope, quote, deliver and support the work you engage us for;</li>
+          <li>invoice you, get paid and pay the people who work with us;</li>
           <li>
-            send confirmation and transactional emails relating to your enquiry
-            or booking;
+            send confirmation and transactional emails relating to your enquiry,
+            booking or project;
           </li>
           <li>operate, improve and secure the site;</li>
+          <li>measure how our site, our content and our ads perform;</li>
           <li>
             keep records and meet our legal, tax and regulatory obligations.
           </li>
@@ -109,11 +207,77 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "client-project-data",
+    heading: "Client project data",
+    body: (
+      <>
+        <p>
+          When we build or work on software for a client, the data in it belongs
+          to the client. That data can include personal information about the
+          client&rsquo;s own customers or staff. We handle it for the client, on
+          their instructions, and only to do that client&rsquo;s project. If you
+          are a customer or staff member of one of our clients, ask them first
+          about your information. We will help them respond.
+        </p>
+        <p>These are the rules we work by:</p>
+        <ul>
+          <li>
+            <strong>Least access.</strong> We ask for, and use, only the data
+            and access the job needs.
+          </li>
+          <li>
+            <strong>Your accounts first.</strong>{" "}
+            Wherever possible the data stays in the client&rsquo;s own accounts,
+            such as their hosting, code repository and file storage. Client data
+            goes on one of our devices only if the device is encrypted and
+            approved for that job.
+          </li>
+          <li>
+            <strong>No secrets in code.</strong> Passwords, keys and access
+            tokens are never saved in a code repository.
+          </li>
+          <li>
+            <strong>AI tools.</strong>{" "}
+            We put client data or confidential code into an AI tool only where
+            the project agreement allows it. Where it does and names no tool, we
+            use only tools from Anthropic, OpenAI or Google, set so the provider
+            doesn&rsquo;t train its models on that data. Anything else is agreed
+            in writing first.
+          </li>
+          <li>
+            <strong>Who works on it.</strong> Anyone who works on a project with
+            us signs confidentiality and data handling terms before they see
+            anything. Nobody else is brought onto a job unless we have approved
+            that person in writing for that job.
+          </li>
+          <li>
+            <strong>When the project ends.</strong> We return or securely delete
+            our copies of client data and confirm it in writing. We keep the
+            records we must keep by law, such as agreements and invoices.
+          </li>
+          <li>
+            <strong>If something goes wrong.</strong> If we learn that client
+            data has been lost, leaked or misused, we tell the client as soon as
+            we can.
+          </li>
+        </ul>
+        <p>
+          If you have your own data processing agreement, we will work under it.
+          We show client work in our portfolio only where the client has agreed
+          or the work is already public, and without client data or confidential
+          information.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "marketing",
     heading: "Marketing messages",
     body: (
       <p>
-        We reply by email to the enquiry you sent us. We do not add you to a
+        Our marketing is what we publish and the ads we run. We don&rsquo;t send
+        cold marketing emails. We reply by email to the enquiry you sent us, and
+        we may call you if you gave us a phone number. We do not add you to a
         marketing list without your consent, and any marketing email we send
         carries an unsubscribe link that we honour. We do not send marketing
         text messages.
@@ -126,9 +290,11 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          The site uses cookies and similar technologies, together with
-          analytics and performance tools, to measure traffic and improve the
-          experience. These may set identifiers in your browser.
+          We measure traffic and site speed with Vercel Analytics, Vercel Speed
+          Insights and Google Analytics. Google Analytics sets cookies in your
+          browser. The Vercel tools don&rsquo;t use cookies. We also tell Google
+          Analytics when a check is finished or a call is booked, without your
+          name or contact details.
         </p>
         <p>
           You can control or delete cookies through your browser settings, and
@@ -140,13 +306,15 @@ const sections: LegalSection[] = [
           >
             Google Analytics Opt-out Browser Add-on
           </a>
-          . Blocking cookies may affect how some parts of the site work.
+          . The site still works if you block analytics cookies.
         </p>
         <p>
-          If we run ads, we use the Meta pixel to measure them. It tells Meta
-          that someone who saw an ad visited the site, finished the check or
-          booked a call. It doesn&rsquo;t send your name or your answers. You can
-          manage this in your{" "}
+          If we run ads on Meta, we turn on the Meta pixel to measure them. It
+          sets its own cookie and tells Meta when someone visits the site,
+          finishes the check or books a call, along with the address of the
+          page, so Meta can match that to people who saw our ads. We don&rsquo;t
+          send it your name, email address or phone number. You can manage this
+          in your{" "}
           <a
             href="https://www.facebook.com/adpreferences"
             target="_blank"
@@ -165,9 +333,9 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          We share personal information only with the service providers that
-          help us run the business and the site, and only so they can perform
-          their service for us. These currently include:
+          We share personal information only with the people and service
+          providers that help us run the business and the site. They currently
+          include:
         </p>
         <ul>
           <li>
@@ -175,11 +343,13 @@ const sections: LegalSection[] = [
             monitoring;
           </li>
           <li>
-            <strong>Google Analytics:</strong> site usage measurement;
+            <strong>Google:</strong> site usage measurement (Google Analytics),
+            and the calendar invite and video call for a booked call (Google
+            Calendar and Google Meet);
           </li>
           <li>
-            <strong>Resend:</strong> sending transactional and confirmation
-            emails;
+            <strong>Resend and Hostinger:</strong> sending our transactional
+            emails and hosting our mailbox;
           </li>
           <li>
             <strong>Cal.com:</strong> call scheduling and bookings;
@@ -189,16 +359,49 @@ const sections: LegalSection[] = [
             abuse protection on our forms;
           </li>
           <li>
-            <strong>Meta:</strong> measuring our ads, if we&rsquo;re running them;
+            <strong>Telegram:</strong> an instant alert to our team when a check
+            or booking comes in, with the details you submitted;
           </li>
           <li>
-            <strong>Telegram:</strong> telling our team when an enquiry comes in.
+            <strong>Meta:</strong>{" "}
+            measuring our ads, if we&rsquo;re running them;
+          </li>
+          <li>
+            <strong>Notion and GitHub:</strong> project notes, documents and
+            code;
+          </li>
+          <li>
+            <strong>Upwork:</strong> contracts, messages and payments for
+            clients we work with there;
+          </li>
+          <li>
+            <strong>Wise and Stripe:</strong> invoices and payments. Stripe only
+            if we send you a card payment link;
+          </li>
+          <li>
+            <strong>AI providers such as Anthropic, OpenAI and Google:</strong> tools we
+            use in our day-to-day work, like drafting and coding. Client data
+            goes to them only as set out under{" "}
+            <a href="#client-project-data">Client project data</a>;
+          </li>
+          <li>
+            <strong>Contractors:</strong> people who work on a project with us,
+            under written confidentiality terms;
+          </li>
+          <li>
+            <strong>Advisers:</strong> our accountant, lawyer or insurer, where
+            they need it to do their work.
           </li>
         </ul>
         <p>
+          Some of these providers, such as Google and Meta, also use what they
+          collect for their own purposes, under their own privacy policies.
+        </p>
+        <p>
           We may also disclose information where required by law, to protect our
-          rights, or as part of a sale or restructure of the business. We do not
-          sell your information to third parties.
+          rights, or as part of a sale or restructure of the business, including
+          if we move the business into a company. We do not sell your
+          information to third parties.
         </p>
       </>
     ),
@@ -208,11 +411,14 @@ const sections: LegalSection[] = [
     heading: "Overseas disclosure",
     body: (
       <p>
-        Some of the providers listed above store or process information on
-        servers located outside Australia, including in the United States and
-        Europe. Where this happens, we take reasonable steps to ensure your
-        information is handled in line with this policy and applicable privacy
-        law.
+        Most of the providers listed above store or process information on
+        servers outside Australia, mainly in the United States and Europe, and
+        in some cases in other countries where they run their systems. Where
+        this happens, we take reasonable steps to ensure your information is
+        handled in line with this policy and applicable privacy law. The rights
+        in this policy apply wherever you live. If your local law gives you
+        more, for example in the EU or the UK, say so in your email and we will
+        handle your request under it.
       </p>
     ),
   },
@@ -220,28 +426,60 @@ const sections: LegalSection[] = [
     id: "retention",
     heading: "How long we keep it",
     body: (
-      <p>
-        We keep personal information only for as long as we need it for the
-        purpose it was collected, or for as long as the law requires us to.
-        Enquiry and project records are retained for our business and tax
-        records. Consent and opt-out records are kept so we can continue to
-        honour your choices. When information is no longer needed, we take
-        reasonable steps to delete or de-identify it.
-      </p>
+      <>
+        <p>
+          We keep personal information only for as long as we need it for the
+          purpose it was collected, or for as long as the law requires us to.
+        </p>
+        <ul>
+          <li>
+            <strong>Enquiries and check results:</strong>{" "}
+            while we&rsquo;re in conversation and for a reasonable time after, in
+            case you come back. Ask and we&rsquo;ll delete them sooner.
+          </li>
+          <li>
+            <strong>Agreements, invoices and payment records:</strong> at least
+            five years, for tax law.
+          </li>
+          <li>
+            <strong>Client project data:</strong> returned or deleted when the
+            project ends, as set out above.
+          </li>
+          <li>
+            <strong>IP addresses used to limit form submissions:</strong> a few
+            hours.
+          </li>
+          <li>
+            <strong>Consent and opt-out records:</strong> kept so we can
+            continue to honour your choices.
+          </li>
+        </ul>
+        <p>
+          When information is no longer needed, we take reasonable steps to
+          delete or de-identify it.
+        </p>
+      </>
     ),
   },
   {
     id: "security",
     heading: "How we protect it",
     body: (
-      <p>
-        We take reasonable steps to protect personal information from misuse,
-        loss, and unauthorised access, modification or disclosure, including
-        through reputable providers and access controls. No method of
-        transmission or storage is completely secure, so we cannot guarantee
-        absolute security, but we work to protect your information and to
-        respond promptly if an issue arises.
-      </p>
+      <>
+        <p>
+          We take reasonable steps to protect personal information from misuse,
+          loss, and unauthorised access, modification or disclosure. That
+          includes limiting access to the people who need it, keeping client
+          data in the client&rsquo;s own accounts where we can, and choosing
+          providers with a sound security record.
+        </p>
+        <p>
+          No method of transmission or storage is completely secure, so we
+          cannot guarantee absolute security. If something goes wrong with your
+          information and it is likely to cause you serious harm, we will tell
+          you promptly and say what we are doing about it.
+        </p>
+      </>
     ),
   },
   {
@@ -259,11 +497,16 @@ const sections: LegalSection[] = [
           </li>
         </ul>
         <p>
-          To make a request, email{" "}
-          <a href="mailto:hello@clupai.com">hello@clupai.com</a>. We will respond
-          within a reasonable time. If you are not satisfied with how we handle a
-          privacy matter, you can contact the Office of the Australian
-          Information Commissioner (OAIC) at{" "}
+          To make a request or a complaint, email{" "}
+          <a href="mailto:hello@clupai.com">hello@clupai.com</a>. We reply
+          within one Australian business day, and we will complete your request
+          or answer your complaint within 30 days. We don&rsquo;t charge for
+          it. For a general question you don&rsquo;t have to tell us who you
+          are.
+        </p>
+        <p>
+          If you are not satisfied with how we handle a privacy matter, you can
+          contact the Office of the Australian Information Commissioner (OAIC) at{" "}
           <a
             href="https://www.oaic.gov.au"
             target="_blank"
@@ -330,7 +573,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       updated={UPDATED}
-      intro="This policy explains what information we collect when you use clupai.com or get in touch, how we use it, and the choices you have."
+      intro="This policy explains what information we collect when you use clupai.com, get in touch or work with us, how we use it, and the choices you have."
       sections={sections}
     />
   );
