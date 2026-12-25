@@ -1,3 +1,4 @@
+import { STAR } from "@/components/logo";
 import { GLYPHS, SHIFTER, SPACE, TITTLE } from "@/motion/glyphs";
 
 type Glyph = { w: number; top: number; bottom: number; d: string };
@@ -26,23 +27,31 @@ function layOut(gap = SPACE)
 // It takes the Inter Tight 600 outlines to about a bold, like the live site's logo.
 const BOLD = 6;
 
-// The small logotype. With accent, "ai" and the dot take --mark-ai: blue on dark bars, a deeper blue on light ones.
+// The c* mark's star as the i's dot. Its box and the middle of its top arm (hub) are in the star path's own units;
+// w is how wide it's drawn and gap how far it stands off the stem, in glyph units.
+const DOT_STAR = { left: 62.94, right: 82, top: 32.91, bottom: 50.97, hub: 72.39, w: 50, gap: 9 };
+
+// The small logotype. With accent, "ai" and the star take --mark-ai: blue on dark bars, a deeper blue on light ones.
+// height is the word's own, as if the i had a plain dot; the star stands a little above it.
 export function Mark({ height, className, accent = false }: { height: number; className?: string; accent?: boolean })
 {
   // The stroke grows each letter by half of it on every side, so the gaps grow by as much to stay open.
   const { letters, dotX, width } = layOut(SPACE + BOLD);
   const pad = BOLD / 2;
-  const top = TITTLE.y - TITTLE.size / 2 - pad - 1;
   const bottom = G.p.bottom + pad + 1;
-  const u = height / (bottom - top);
+  const u = height / (bottom - (TITTLE.y - TITTLE.size / 2 - pad - 1));
+  const k = DOT_STAR.w / (DOT_STAR.right - DOT_STAR.left);
+  const starY = -pad - DOT_STAR.gap - DOT_STAR.bottom * k;
+  const top = starY + DOT_STAR.top * k - 1;
+  const right = Math.max(width + pad, dotX + (DOT_STAR.right - DOT_STAR.hub) * k);
   const ai = "var(--mark-ai, var(--blue))";
   const paint = (blue: boolean) => ({ fill: blue ? ai : "currentColor", stroke: blue ? ai : "currentColor" });
   return (
     <svg
       className={className}
-      viewBox={`${-pad} ${top} ${width + BOLD} ${bottom - top}`}
-      height={height}
-      width={(width + BOLD) * u}
+      viewBox={`${-pad} ${top} ${right + pad} ${bottom - top}`}
+      height={(bottom - top) * u}
+      width={(right + pad) * u}
       strokeWidth={BOLD}
       strokeLinejoin="round"
       aria-hidden="true"
@@ -50,7 +59,12 @@ export function Mark({ height, className, accent = false }: { height: number; cl
       {letters.map((l, i) => (
         <path key={l.key} transform={`translate(${l.x} 0)`} d={l.d} {...paint(accent && i >= AI)} />
       ))}
-      <circle cx={dotX} cy={TITTLE.y} r={TITTLE.size / 2} {...paint(accent)} />
+      <path
+        transform={`translate(${dotX - DOT_STAR.hub * k} ${starY}) scale(${k})`}
+        d={STAR}
+        {...paint(accent)}
+        stroke="none"
+      />
     </svg>
   );
 }
