@@ -93,6 +93,8 @@ let state: ConsentState | undefined;
 let region: "ask" | "free" | undefined;
 let lookup: Promise<void> | undefined;
 let started = false;
+// True while trackers that started on this page are switched off without a reload.
+let paused = false;
 let disabledGA = false;
 // True while the answer on this page could not be saved, so storage says something else.
 let unsaved = false;
@@ -142,12 +144,14 @@ function findRegion()
   if (region !== undefined || lookup) {
     return;
   }
-  // Older browsers have no AbortSignal.timeout. They wait for the network's own timeout instead.
-  const signal = typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(5000) : undefined;
-  lookup = fetch("/api/region", { cache: "no-store", signal })
+  // A timer of our own, because older browsers have no AbortSignal.timeout.
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 5000);
+  lookup = fetch("/api/region", { cache: "no-store", signal: controller.signal })
     .then((response) => (response.ok ? response.json() : null))
     .then((body) => body?.ask === false, () => false)
     .then((free) => {
+      window.clearTimeout(timer);
       region = free ? "free" : "ask";
       const current = getState();
       // An answer given while we waited stands.
@@ -260,7 +264,8 @@ export function choose(choice: Choice): void
   update({ choice, open: false, byDefault: false });
   if (choice === "no") {
     // A no we could not save is forgotten by a reload, which would switch a visitor we don't ask back on.
-    const reload = started && !(unsaved && region === "free");
+    // The region is unknown for someone who arrived with a yes, so only a known "ask" reloads.
+    const reload = started && !(unsaved && region !== "ask");
     // A no always clears the cookies, even when nothing started on this page.
     stopTrackers();
     if (reload) {
@@ -345,7 +350,11 @@ function startMeta()
 export function startTrackers(): void
 {
   const { choice, byDefault } = getState();
-  if (!HAS_TRACKERS || started || (choice !== "yes" && !byDefault)) {
+  if (!HAS_TRACKERS || (choice !== "yes" && !byDefault)) {
+    return;
+  }
+  if (started) {
+    resumeTrackers();
     return;
   }
   started = true;
@@ -357,8 +366,27 @@ export function startTrackers(): void
   }
 }
 
+// A no that could not be saved stops the trackers without a reload. A yes after it switches them back on.
+function resumeTrackers()
+{
+  if (!paused) {
+    return;
+  }
+  paused = false;
+  try {
+    if (disabledGA) {
+      delete window[`ga-disable-${GA_ID}`];
+      disabledGA = false;
+    }
+    window.fbq?.("consent", "grant");
+  } catch {
+    // A blocked tracker has nothing to resume.
+  }
+}
+
 function stopTrackers()
 {
+  paused = started;
   try {
     if (GA_ID && !window[`ga-disable-${GA_ID}`]) {
       window[`ga-disable-${GA_ID}`] = true;
