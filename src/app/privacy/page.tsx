@@ -302,14 +302,16 @@ const sections: LegalSection[] = [
           Google Analytics sets cookies, so we ask first. It loads only if you
           say yes when the site asks. If you say no, or don&rsquo;t answer, it
           stays off, and the site works the same either way. When it&rsquo;s on,
-          it shows us which pages get read, and we also tell it when a check is
-          finished or a call is booked, without your name or contact details.
+          it shows us which pages get read and what gets used on them, such as
+          scrolling down a page or following a link to another site. We also
+          tell it when a check is finished or a call is booked, without your
+          name or contact details.
         </p>
         <p>
           We keep your answer in your browser and ask again after about six
-          months. You can change it at any time with the Cookies link at the
-          bottom of the page. If you switch to no, we delete the cookies these
-          tools set for this site.
+          months, or sooner if your browser clears it. You can change it at any
+          time with the Cookies link at the bottom of this page. If you switch
+          to no, we delete the cookies these tools set for this site.
         </p>
         <p>
           If we run ads on Meta, we turn on the Meta pixel to measure them. It

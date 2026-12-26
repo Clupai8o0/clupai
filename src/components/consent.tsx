@@ -32,12 +32,27 @@ export function useConsent(): ConsentState
   return useSyncExternalStore(subscribe, getState, getServerState);
 }
 
+// The button that opened the prompt, so focus can go back to it. Null when the prompt opened on its own.
+let opener: HTMLElement | null = null;
+
+function openFrom(button: HTMLElement)
+{
+  opener = button;
+  openPrompt();
+  // Already open on its own: nothing renders again, so move focus here.
+  document.getElementById("consent-h")?.focus();
+}
+
 export function CookiesLink()
 {
   if (!HAS_TRACKERS) {
     return null;
   }
-  return <button type="button" className="site-ft-cookies" data-consent-open onClick={openPrompt}>Cookies</button>;
+  return (
+    <button type="button" className="site-ft-cookies" data-consent-open onClick={(e) => openFrom(e.currentTarget)}>
+      Cookies
+    </button>
+  );
 }
 
 export default function Consent()
@@ -52,7 +67,7 @@ export default function Consent()
     }
   }, [choice]);
 
-  // The check on a phone moves its answers clear of the prompt (start.css), so it needs the height.
+  // The check moves its answers clear of the prompt (start.css), so it needs the height.
   useLayoutEffect(() => {
     const el = card.current;
     if (!open || !el) {
@@ -74,13 +89,12 @@ export default function Consent()
       return;
     }
     // Leave focus alone when the prompt opens on its own.
-    const active = document.activeElement;
-    const opener = active instanceof HTMLElement && active.matches("[data-consent-open]") ? active : null;
     if (opener) {
       title.current?.focus();
     }
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      // The phone menu covers the prompt (globals.css) and takes Escape for itself.
+      if (e.key === "Escape" && !document.querySelector(".nav-sheet")) {
         closePrompt();
       }
     };
@@ -90,6 +104,7 @@ export default function Consent()
       if (opener?.isConnected) {
         opener.focus();
       }
+      opener = null;
     };
   }, [open]);
 

@@ -77,6 +77,8 @@ const listeners = new Set<() => void>();
 let state: ConsentState | undefined;
 let started = false;
 let disabledGA = false;
+// True while the answer on this page could not be saved, so storage says something else.
+let unsaved = false;
 
 export function getServerState(): ConsentState
 {
@@ -106,9 +108,10 @@ function update(next: ConsentState)
   }
 }
 
-function onStorage(event: StorageEvent)
+// Brings this page in line with the stored answer: another tab changed it, or it ran out.
+function recheck()
 {
-  if (event.key !== KEY && event.key !== null) {
+  if (unsaved) {
     return;
   }
   const current = getState();
@@ -124,20 +127,50 @@ function onStorage(event: StorageEvent)
   update({ choice: next, open: next === null ? current.open : false });
 }
 
+function onStorage(event: StorageEvent)
+{
+  if (event.key === KEY || event.key === null) {
+    recheck();
+  }
+}
+
+// A page brought back by the Back button missed any storage event sent while it was away.
+function onShow(event: PageTransitionEvent)
+{
+  if (event.persisted) {
+    recheck();
+  }
+}
+
+// A tab left open for months can outlive its answer.
+function onVisible()
+{
+  if (document.visibilityState === "visible") {
+    recheck();
+  }
+}
+
 export function subscribe(onChange: () => void): () => void
 {
   if (!HAS_TRACKERS || typeof window === "undefined") {
     return () => {};
   }
-  getState();
   if (listeners.size === 0) {
+    // Cookies from before we asked, or from a yes that has run out, go until there is a yes.
+    if (getState().choice !== "yes") {
+      clearTrackerData();
+    }
     window.addEventListener("storage", onStorage);
+    window.addEventListener("pageshow", onShow);
+    document.addEventListener("visibilitychange", onVisible);
   }
   listeners.add(onChange);
   return () => {
     listeners.delete(onChange);
     if (listeners.size === 0) {
       window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", onShow);
+      document.removeEventListener("visibilitychange", onVisible);
     }
   };
 }
@@ -149,7 +182,9 @@ export function choose(choice: Choice): void
   }
   try {
     window.localStorage.setItem(KEY, JSON.stringify({ v: 1, choice, scope: [...TRACKERS], at: Date.now() }));
+    unsaved = false;
   } catch {
+    unsaved = true;
     if (choice === "no") {
       // A full store may still let us remove an old yes before reloading.
       try {
@@ -162,7 +197,7 @@ export function choose(choice: Choice): void
   update({ choice, open: false });
   if (choice === "no") {
     const reload = started;
-    // Even a first no can leave cookies from an earlier visit.
+    // A no always clears the cookies, even when nothing started on this page.
     stopTrackers();
     if (reload) {
       window.location.reload();
@@ -237,6 +272,8 @@ function startMeta()
     fbq.queue = [];
     loadScript("meta-pixel-script", "https://connect.facebook.net/en_US/fbevents.js");
   }
+  // Without this the pixel also reports button clicks with their text, and the check's buttons are answers.
+  window.fbq("set", "autoConfig", false, PIXEL_ID);
   window.fbq("init", PIXEL_ID);
   window.fbq("track", "PageView");
 }
@@ -266,7 +303,11 @@ function stopTrackers()
   } catch {
     // A blocked tracker must not prevent cookie cleanup.
   }
+  clearTrackerData();
+}
 
+function clearTrackerData()
+{
   try {
     // Cookies can belong to this host alone or to a parent domain.
     const domains = [""];
@@ -286,5 +327,13 @@ function stopTrackers()
     }
   } catch {
     // Browsers can block access to cookies as well as local storage.
+  }
+
+  try {
+    // The pixel also keeps the last outside referrer in local storage.
+    window.localStorage.removeItem("lastExternalReferrer");
+    window.localStorage.removeItem("lastExternalReferrerTime");
+  } catch {
+    // Nothing to remove when storage is blocked.
   }
 }

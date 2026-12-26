@@ -12,61 +12,101 @@ html:has(.fun) .nav {
   }
 }
 
-/* The cookie question (src/components/consent.tsx) on a phone: a short bar along the bottom.
-   The answers move up to stay clear of it, and the mascot waits there until it is answered. */
-@media (max-width: 720px) {
-  html:has(.fun-q):has(.consent) .f-body {
-    padding-bottom: calc(var(--consent-h, 112px) + 14px + env(safe-area-inset-bottom));
+/* The cookie question (src/components/consent.tsx) on the question screens: a short box in the corner,
+   so it stays out of the way of the check. These screens have no footer, so it leaves out the line about it. */
+html:has(.fun-q) .consent {
+  --gap: clamp(6px, 2vw, 24px);
+  left: auto;
+  right: var(--gap);
+  bottom: calc(var(--gap) + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 12px;
+  width: min(480px, calc(100vw - 2 * var(--gap)));
+  padding: 9px 10px 10px;
+}
+
+html:has(.fun-q) .consent-k,
+html:has(.fun-q) .consent-more {
+  display: none;
+}
+
+html:has(.fun-q) .consent-h {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+/* The paragraph's two visible parts sit in the grid on their own. */
+html:has(.fun-q) .consent-p {
+  display: contents;
+  font-size: 13px;
+}
+
+html:has(.fun-q) .consent-p a {
+  grid-area: 1 / 2;
+  white-space: nowrap;
+}
+
+html:has(.fun-q) .consent-why {
+  grid-area: 2 / 1 / auto / -1;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+html:has(.fun-q) .consent-a {
+  grid-area: 3 / 1 / auto / -1;
+  margin-top: 8px;
+}
+
+@media (min-width: 721px) {
+  html:has(.fun-q) .consent {
+    column-gap: 16px;
+    padding: 14px 16px 16px;
   }
 
+  html:has(.fun-q) .consent-h {
+    font-size: 17px;
+  }
+
+  html:has(.fun-q) .consent-p {
+    font-size: 14px;
+  }
+
+  html:has(.fun-q) .consent-a {
+    margin-top: 12px;
+  }
+}
+
+/* Room for the box: its height (which consent.tsx publishes), the gap under it and a little air. */
+html:has(.fun-q):has(.consent) {
+  --consent-clear: calc(var(--consent-h, 112px) + clamp(6px, 2vw, 24px) + 8px + env(safe-area-inset-bottom));
+  scroll-padding-bottom: var(--consent-clear);
+}
+
+/* The answers move up wherever they could run under the box: with motion they stop at 62vw,
+   which clears it from 1440px wide, and without motion they are full width at every size. */
+html:not(.m):has(.fun-q):has(.consent) .f-body {
+  padding-bottom: var(--consent-clear);
+}
+
+@media (max-width: 1439px) {
+  html:has(.fun-q):has(.consent) .f-body {
+    padding-bottom: var(--consent-clear);
+  }
+}
+
+/* On a small screen the mascot would sit under the box, so it waits until the question is answered.
+   Its hit area is SVG with pointer-events: all, which ignores visibility. */
+@media (max-width: 900px) {
   html:has(.fun-q):has(.consent) :is(.mv-stage, .mv-bubble) {
     visibility: hidden;
   }
 
-  html:has(.fun-q) .consent {
-    left: 6px;
-    right: 6px;
-    bottom: calc(6px + env(safe-area-inset-bottom));
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    column-gap: 12px;
-    width: auto;
-    padding: 9px 10px 10px;
-  }
-
-  html:has(.fun-q) .consent-k,
-  html:has(.fun-q) .consent-more {
-    display: none;
-  }
-
-  html:has(.fun-q) .consent-h {
-    grid-area: 1 / 1;
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.25;
-  }
-
-  /* The paragraph's two visible parts sit in the grid on their own. */
-  html:has(.fun-q) .consent-p {
-    display: contents;
-    font-size: 13px;
-  }
-
-  html:has(.fun-q) .consent-p a {
-    grid-area: 1 / 2;
-    white-space: nowrap;
-  }
-
-  html:has(.fun-q) .consent-why {
-    grid-area: 2 / 1 / auto / -1;
-    margin-top: 2px;
-    line-height: 1.4;
-  }
-
-  html:has(.fun-q) .consent-a {
-    grid-area: 3 / 1 / auto / -1;
-    margin-top: 8px;
+  html:has(.fun-q):has(.consent) .mv-hit {
+    pointer-events: none;
   }
 }
 
