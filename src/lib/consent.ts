@@ -124,7 +124,8 @@ function recheck()
     window.location.reload();
     return;
   }
-  update({ choice: next, open: next === null ? current.open : false });
+  // An answer that ran out or was cleared is asked for again. One given in another tab closes the prompt.
+  update({ choice: next, open: next === null });
 }
 
 function onStorage(event: StorageEvent)
