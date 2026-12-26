@@ -175,7 +175,9 @@ function recheck()
   }
   const current = getState();
   const next = readChoice();
-  if (next === current.choice) {
+  // Nothing new is stored, but a tab running by default now finds an old no, or can't read storage: it has to ask.
+  const mustAsk = next === null && current.byDefault && refusedBefore();
+  if (next === current.choice && !mustAsk) {
     return;
   }
   // An answer given in another tab closes the prompt.
