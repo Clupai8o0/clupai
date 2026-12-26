@@ -104,7 +104,7 @@ function buildStage(scope, dot, phone)
   // A phone gets the word at full width, on one line, unless the screen is too short: then it shrinks to stay
   // under the copy (an iPhone SE with Safari's bars shows ~550px, and the full-width word sat on the button).
   const fitH = phone
-    ? (room - PHONE_LABEL - under(".hero-sub") - 20) / (W.bottom - W.top)
+    ? (room - PHONE_LABEL - under(".hero-sub") - 20) / (W.bottom - DOT.top)
     : Math.min(
       (room - under(".hero-top h1") - 24) / (W.bottom - W.top),
       (room - under(".hero-top h1") - 12 - 85) / (W.bottom + 8),
@@ -684,7 +684,7 @@ function buildEnd(scope, phone)
     dotEl.style.width = `${w}px`;
     dotEl.style.height = `${h}px`;
     dotEl.innerHTML = `<svg viewBox="${DOT.left} ${DOT.top} ${DOT.right - DOT.left} ${DOT.bottom - DOT.top}" width="100%" height="100%" aria-hidden="true"><path d="${DOT.d}" fill="currentColor"/></svg>`;
-    dotEl.style.transform = `translate(${endI.x - w / 2}px, ${top}px)`;
+    dotEl.style.transform = `translate(${endI.x + (DOT.left - GLYPHS.i.w / 2) * eu}px, ${top}px)`;
     endWord.appendChild(dotEl);
     endWorld.solid(Bodies.circle(endI.x, top + h / 2, w * 0.45, { isStatic: true }));
   }

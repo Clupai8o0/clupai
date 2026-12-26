@@ -1,6 +1,6 @@
 // The logotype's real Inter Tight 600 outlines. Data only, so the server can draw it too.
 // Units: the x-height is 100, y runs down from the top of the x-height, the baseline is y = 100.
-// The i is the stem alone: the mascot is the dot on it.
+// The i is the stem alone: the star (DOT, below) is the dot on it.
 export const GLYPHS = {
   c: { w: 90.7, top: -1.25, bottom: 102.0, d: "M47.84 102Q32.95 102 22.23 95.41Q11.5 88.82 5.75 77.21Q0 65.6 0 50.48Q0 35.15 5.83 23.52Q11.66 11.88 22.39 5.31Q33.11 -1.25 47.73 -1.25Q59.96 -1.25 69.33 3.21Q78.69 7.67 84.3 15.76Q89.91 23.85 90.7 34.71H68.16Q67.28 29.86 64.7 26.01Q62.13 22.16 57.93 19.96Q53.74 17.75 48.05 17.75Q40.79 17.75 35.37 21.61Q29.95 25.47 26.92 32.73Q23.9 39.98 23.9 50.09Q23.9 60.27 26.87 67.67Q29.84 75.06 35.29 79.03Q40.73 83.01 48.05 83.01Q55.83 83.01 61.25 78.43Q66.67 73.86 68.16 65.83H90.7Q89.88 76.44 84.45 84.6Q79.02 92.75 69.72 97.38Q60.43 102 47.84 102Z" },
   l: { w: 23.51, top: -33.27, bottom: 100.0, d: "M23.51 -33.27V100H0V-33.27Z" },

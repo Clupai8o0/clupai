@@ -57,7 +57,7 @@ export function Mark({ height, className, accent = false }: { height: number; cl
   );
 }
 
-// The full word with the mascot standing on the i, for a page that isn't moving.
+// The full word with the star on the i, for a page that isn't moving.
 // With a fill, the letters are a window onto that picture, as the moving home page has them.
 export function StaticWord({ className, fill }: { className?: string; fill?: string })
 {
