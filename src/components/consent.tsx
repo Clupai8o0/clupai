@@ -57,15 +57,15 @@ export function CookiesLink()
 
 export default function Consent()
 {
-  const { choice, open } = useConsent();
+  const { choice, open, byDefault } = useConsent();
   const title = useRef<HTMLHeadingElement>(null);
   const card = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (choice === "yes") {
+    if (choice === "yes" || byDefault) {
       startTrackers();
     }
-  }, [choice]);
+  }, [choice, byDefault]);
 
   // The check moves its answers clear of the prompt (start.css), so it needs the height.
   useLayoutEffect(() => {
@@ -111,7 +111,7 @@ export default function Consent()
   if (!open) {
     return null;
   }
-  const kicker = choice ? `Cookies · you said ${choice}` : "Cookies";
+  const kicker = choice ? `Cookies · you said ${choice}` : byDefault ? "Cookies · on until you say no" : "Cookies";
   const { heading, body } = promptCopy();
   return (
     <aside className="consent" aria-labelledby="consent-h" ref={card}>

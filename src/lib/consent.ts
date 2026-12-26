@@ -1,10 +1,13 @@
-// Cookie consent: Google Analytics and the Meta pixel stay off until a visitor says yes.
+// Cookie consent for Google Analytics and the Meta pixel.
+// Visitors from the places in consent-region.ts are asked, and nothing loads until they say yes.
+// Everyone else is not asked: the trackers run until they say no under Cookies in the footer.
 // Only client components import this file. Nothing here touches the browser at module load.
 // The privacy policy describes this behaviour: change src/app/privacy/page.tsx in the same commit.
 
 export type Choice = "yes" | "no";
 export type Tracker = "ga" | "meta";
-export type ConsentState = { choice: Choice | null; open: boolean };
+// byDefault: no answer is stored and this visitor doesn't have to be asked, so the trackers run until a no.
+export type ConsentState = { choice: Choice | null; open: boolean; byDefault: boolean };
 
 type Pixel = {
   (...args: unknown[]): void;
@@ -72,9 +75,23 @@ function readChoice()
   }
 }
 
-const serverState: ConsentState = { choice: null, open: false };
+// True when this browser holds a no, even one that has run out, or when we can't read what it holds.
+function refusedBefore()
+{
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    return raw !== null && JSON.parse(raw)?.choice === "no";
+  } catch {
+    return true;
+  }
+}
+
+const serverState: ConsentState = { choice: null, open: false, byDefault: false };
 const listeners = new Set<() => void>();
 let state: ConsentState | undefined;
+// Whether this visitor has to be asked. Unknown until /api/region answers.
+let region: "ask" | "free" | undefined;
+let lookup: Promise<void> | undefined;
 let started = false;
 let disabledGA = false;
 // True while the answer on this page could not be saved, so storage says something else.
@@ -92,20 +109,58 @@ export function getState(): ConsentState
   }
   if (!state) {
     const choice = readChoice();
-    state = { choice, open: choice === null };
+    state = choice === null ? withoutAnswer(false) : { choice, open: false, byDefault: false };
   }
   return state;
 }
 
+// The state for a visitor with no stored answer. Until the region is known nothing shows and nothing loads.
+function withoutAnswer(open: boolean): ConsentState
+{
+  if (region === undefined) {
+    return { choice: null, open, byDefault: false };
+  }
+  // Someone who said no before is asked again, wherever they are, instead of being switched back on.
+  const ask = region === "ask" || refusedBefore();
+  return { choice: null, open: ask || open, byDefault: !ask };
+}
+
 function update(next: ConsentState)
 {
-  if (state?.choice === next.choice && state.open === next.open) {
+  if (state?.choice === next.choice && state.open === next.open && state.byDefault === next.byDefault) {
     return;
   }
   state = next;
   for (const onChange of listeners) {
     onChange();
   }
+}
+
+// Asks our server whether this visitor has to be asked. A failed or slow lookup counts as "ask".
+function findRegion()
+{
+  if (region !== undefined || lookup) {
+    return;
+  }
+  // Older browsers have no AbortSignal.timeout. They wait for the network's own timeout instead.
+  const signal = typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(5000) : undefined;
+  lookup = fetch("/api/region", { cache: "no-store", signal })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((body) => body?.ask === false, () => false)
+    .then((free) => {
+      region = free ? "free" : "ask";
+      const current = getState();
+      // An answer given while we waited stands.
+      if (current.choice !== null) {
+        return;
+      }
+      const next = withoutAnswer(current.open);
+      if (!next.byDefault) {
+        // Cookies from before we asked, or from a yes that has run out, go until there is a yes.
+        clearTrackerData();
+      }
+      update(next);
+    });
 }
 
 // Brings this page in line with the stored answer: another tab changed it, or it ran out.
@@ -119,13 +174,18 @@ function recheck()
   if (next === current.choice) {
     return;
   }
-  if (next !== "yes" && started) {
+  // An answer given in another tab closes the prompt.
+  const target = next === null ? withoutAnswer(false) : { choice: next, open: false, byDefault: false };
+  if (started && next !== "yes" && !target.byDefault) {
     stopTrackers();
     window.location.reload();
     return;
   }
-  // An answer that ran out or was cleared is asked for again. One given in another tab closes the prompt.
-  update({ choice: next, open: next === null });
+  update(target);
+  if (next === null) {
+    // An answer that ran out or was cleared: a visitor we have to ask is asked again.
+    findRegion();
+  }
 }
 
 function onStorage(event: StorageEvent)
@@ -157,9 +217,11 @@ export function subscribe(onChange: () => void): () => void
     return () => {};
   }
   if (listeners.size === 0) {
-    // Cookies from before we asked, or from a yes that has run out, go until there is a yes.
-    if (getState().choice !== "yes") {
+    const { choice } = getState();
+    if (choice === "no") {
       clearTrackerData();
+    } else if (choice === null) {
+      findRegion();
     }
     window.addEventListener("storage", onStorage);
     window.addEventListener("pageshow", onShow);
@@ -195,9 +257,10 @@ export function choose(choice: Choice): void
       }
     }
   }
-  update({ choice, open: false });
+  update({ choice, open: false, byDefault: false });
   if (choice === "no") {
-    const reload = started;
+    // A no we could not save is forgotten by a reload, which would switch a visitor we don't ask back on.
+    const reload = started && !(unsaved && region === "free");
     // A no always clears the cookies, even when nothing started on this page.
     stopTrackers();
     if (reload) {
@@ -281,7 +344,8 @@ function startMeta()
 
 export function startTrackers(): void
 {
-  if (!HAS_TRACKERS || started || getState().choice !== "yes") {
+  const { choice, byDefault } = getState();
+  if (!HAS_TRACKERS || started || (choice !== "yes" && !byDefault)) {
     return;
   }
   started = true;

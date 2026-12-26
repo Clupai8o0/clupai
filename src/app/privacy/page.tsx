@@ -139,8 +139,9 @@ const sections: LegalSection[] = [
           your answers, and a link from the idea toy includes the idea text, so
           those providers can receive them too. We don&rsquo;t put your name or
           contact details in a page address that reaches them. Google Analytics,
-          and the Meta pixel if we turn it on, receive none of this unless you
-          say yes to them. See{" "}
+          and the Meta pixel if we turn it on, receive none of this once you say
+          no to them. In the places where we ask first, they receive none of it
+          until you say yes. See{" "}
           <a href="#cookies-analytics">Cookies and analytics</a>.
         </p>
         <p>
@@ -155,10 +156,9 @@ const sections: LegalSection[] = [
           you left off. Once you send it, the name, email address and mobile
           number you entered are kept for that browser tab so the booking form
           arrives filled in. For that tab we also keep the idea from the toy and
-          whether you closed the check prompt. Your answer to the cookie
-          question is kept in your browser too, so we don&rsquo;t ask on every
-          visit. Clearing the site&rsquo;s data in your browser removes all of
-          it.
+          whether you closed the check prompt. Your cookie choice is kept in
+          your browser too, so it carries over to your next visit. Clearing the
+          site&rsquo;s data in your browser removes all of it.
         </p>
         <p>
           If the check offers you a call, the link in your results email carries
@@ -299,25 +299,53 @@ const sections: LegalSection[] = [
           Speed Insights. They run on every visit and don&rsquo;t use cookies.
         </p>
         <p>
-          Google Analytics sets cookies, so we ask first. It loads only if you
-          say yes when the site asks. If you say no, or don&rsquo;t answer, it
-          stays off, and the site works the same either way. When it&rsquo;s on,
-          it shows us which pages get read and what gets used on them, such as
+          Google Analytics sets cookies. Whether we ask before it loads depends
+          on where you visit from.
+        </p>
+        <ul>
+          <li>
+            <strong>
+              The European Union, the European Economic Area, the United Kingdom
+              and Switzerland:
+            </strong>{" "}
+            we ask first. Google Analytics loads only if you say yes. If you say
+            no, or don&rsquo;t answer, it stays off.
+          </li>
+          <li>
+            <strong>Everywhere else:</strong> we don&rsquo;t ask. Google
+            Analytics is on unless you turn it off with the Cookies link at the
+            bottom of this page.
+          </li>
+        </ul>
+        <p>
+          To tell which applies, the site looks up the country your IP address
+          points to when you arrive without a saved choice. Our host, Vercel,
+          works that out. We use it only for this and don&rsquo;t store it. If
+          we can&rsquo;t tell where you are, we ask.
+        </p>
+        <p>
+          The site works the same either way. When Google Analytics is on, it
+          shows us which pages get read and what gets used on them, such as
           scrolling down a page or following a link to another site. We also
           tell it when a check is finished or a call is booked, without your
           name or contact details.
         </p>
         <p>
-          We keep your answer in your browser and ask again after about six
-          months, or sooner if your browser clears it. You can change it at any
-          time with the Cookies link at the bottom of this page. If you switch
-          to no, we delete the cookies these tools set for this site.
+          We keep your choice in your browser, and it lasts about six months.
+          When a yes runs out in a place where we ask first, we ask again. When
+          a no runs out, we ask again wherever you are, and Google Analytics
+          stays off until you answer. If your browser clears the site&rsquo;s
+          data, we no longer know your choice and start again as for a first
+          visit. You can change your choice at any time with the Cookies link at
+          the bottom of this page. If you switch to no, we delete the cookies
+          these tools set for this site.
         </p>
         <p>
           If we run ads on Meta, we turn on the Meta pixel to measure them. It
-          comes under the same question and loads only after a yes. A yes given
-          before the pixel was added doesn&rsquo;t count for it, so we ask
-          again. The pixel sets its own cookie and tells Meta when someone
+          follows the same rules as Google Analytics, and a no covers both.
+          Where we ask first, a yes given before the pixel was added
+          doesn&rsquo;t count for it, so we ask again. The pixel sets its own
+          cookie and tells Meta when someone
           visits the site, finishes the check or books a call, along with the
           address of the page, so Meta can match that to people who saw our ads.
           We don&rsquo;t send it your name, email address or phone number. You
@@ -358,8 +386,8 @@ const sections: LegalSection[] = [
         </p>
         <ul>
           <li>
-            <strong>Vercel:</strong> website hosting, analytics and performance
-            monitoring;
+            <strong>Vercel:</strong> website hosting, analytics, performance
+            monitoring, and the country lookup for the cookie question;
           </li>
           <li>
             <strong>Google:</strong> site usage measurement (Google Analytics),
