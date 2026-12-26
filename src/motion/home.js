@@ -2,7 +2,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Matter from "matter-js";
-import { DOT_D, GLYPHS, SHIFTER, SPACE, TITTLE } from "./glyphs";
+import { DOT, GLYPHS, SHIFTER, SPACE, TITTLE } from "./glyphs";
 import { BLUE, INK, YELLOW, clamp, glyphBody, glyphEl, grabbable, isPhone, makeWorld, navFloor, placeShape, sized } from "./kit";
 import { buildHow } from "./tower";
 import { scramble, seeded, splitLetters } from "./text";
@@ -80,7 +80,8 @@ function wordLayout()
     letters.push({ ch, x, y: 0 });
     x += GLYPHS[ch].w + SPACE;
   });
-  return { letters, width: x - SPACE, top: GLYPHS.l.top, bottom: GLYPHS.p.bottom };
+  // The star on the i stands higher than the l and reaches a little past the i.
+  return { letters, width: x - SPACE + DOT.over, top: GLYPHS.l.top, bottom: GLYPHS.p.bottom };
 }
 
 function buildStage(scope, dot, phone)
@@ -96,7 +97,7 @@ function buildStage(scope, dot, phone)
   const marginX = phone ? 12 : sw * 0.02;
   const below = phone ? 12 : Math.max(18, sw * 0.016);
   // The word is as wide as the screen allows, as long as it stays clear of the copy above it: on a desktop the
-  // l and the label under the headline, the mascot on the i under the column on the right.
+  // l and the label under the headline, the star on the i under the column on the right.
   const under = (sel) => qs(sel).getBoundingClientRect().bottom - stageRect.top;
   const room = sh - below;
   const fitW = (sw - 2 * marginX) / W.width;
@@ -107,15 +108,15 @@ function buildStage(scope, dot, phone)
     : Math.min(
       (room - under(".hero-top h1") - 24) / (W.bottom - W.top),
       (room - under(".hero-top h1") - 12 - 85) / (W.bottom + 8),
-      (room - under(".hero-sub") - 12) / (W.bottom + 46),
+      (room - under(".hero-sub") - 12) / (W.bottom - DOT.top),
     );
   const s0 = Math.max(Math.min(fitW, fitH), fitW * 0.35);
   const x0 = marginX;
   const y0 = sh - below - (phone ? PHONE_LABEL : 0) - W.bottom * s0;
 
   const wordEl = qs("#wordmark");
-  // With Shifter off, the i's real dot is part of its hole, so the picture shows through it too.
-  const holeD = (ch) => (ch === "i" && !SHIFTER ? GLYPHS.i.d + DOT_D : GLYPHS[ch].d);
+  // With Shifter off, the star on the i is part of its hole, so the picture shows through it too.
+  const holeD = (ch) => (ch === "i" && !SHIFTER ? GLYPHS.i.d + DOT.d : GLYPHS[ch].d);
   const holePaths = W.letters.map((l) => `<g transform="translate(${l.x} ${l.y})"><path d="${holeD(l.ch)}"/></g>`).join("");
   wordEl.innerHTML = `<svg width="${sw}" height="${sh}" viewBox="0 0 ${sw} ${sh}" aria-hidden="true"><defs>`
     + `<mask id="word-holes" maskUnits="userSpaceOnUse" x="0" y="0" width="${sw}" height="${sh}">`
@@ -166,7 +167,7 @@ function buildStage(scope, dot, phone)
   // The pictures fill the word's box, a little bigger so a letter's overshoot never runs past the edge.
   const film = qs("#film");
   // On scroll the box opens out to the screen, and never lags behind the letters, so no letter shows paper.
-  const wordBox = ({ S, x, y }) => ({ l: x - 4 * S, t: y + (W.top - 18) * S, r: x + (W.width + 4) * S, b: y + (W.bottom + 4) * S });
+  const wordBox = ({ S, x, y }) => ({ l: x - 4 * S, t: y + (DOT.top - 4) * S, r: x + (W.width + 4) * S, b: y + (W.bottom + 4) * S });
   const box = wordBox(view);
   fitFilm = () => {
     const w = wordBox(view);
@@ -645,7 +646,7 @@ function buildEnd(scope, phone)
   const end = qs("#close-end");
   const endWord = qs("#end-word");
   const sw = vw();
-  const endTotal = widthOf("clupai") + SPACE * 5;
+  const endTotal = widthOf("clupai") + SPACE * 5 + DOT.over;
   const eu = (sw - (phone ? 24 : sw * 0.04)) / endTotal;
   const endFloor = end.offsetHeight - 38 * eu - (phone ? 34 : 40);
   const endWorld = scope.world(makeWorld({ gravity: 1.25 }));
@@ -673,18 +674,19 @@ function buildEnd(scope, phone)
   if (SHIFTER) {
     endWorld.solid(Bodies.circle(endI.x, endI.top - 14 * eu - eTittle / 2, eTittle / 2, { isStatic: true }));
   } else {
-    // No mascot: the i has its real dot, drawn like the letters and just as solid.
-    const r = (TITTLE.size / 2) * eu;
-    const cy = endI.top + TITTLE.y * eu;
+    // No mascot: the i has the star, drawn like the letters and just as solid.
+    const w = (DOT.right - DOT.left) * eu;
+    const h = (DOT.bottom - DOT.top) * eu;
+    const top = endI.top + DOT.top * eu;
     const dotEl = document.createElement("div");
     dotEl.className = "blk";
     dotEl.dataset.l = "dot";
-    dotEl.style.width = `${2 * r}px`;
-    dotEl.style.height = `${2 * r}px`;
-    dotEl.innerHTML = '<svg viewBox="0 0 2 2" width="100%" height="100%" aria-hidden="true"><circle cx="1" cy="1" r="1" fill="currentColor"/></svg>';
-    dotEl.style.transform = `translate(${endI.x - r}px, ${cy - r}px)`;
+    dotEl.style.width = `${w}px`;
+    dotEl.style.height = `${h}px`;
+    dotEl.innerHTML = `<svg viewBox="${DOT.left} ${DOT.top} ${DOT.right - DOT.left} ${DOT.bottom - DOT.top}" width="100%" height="100%" aria-hidden="true"><path d="${DOT.d}" fill="currentColor"/></svg>`;
+    dotEl.style.transform = `translate(${endI.x - w / 2}px, ${top}px)`;
     endWord.appendChild(dotEl);
-    endWorld.solid(Bodies.circle(endI.x, cy, r, { isStatic: true }));
+    endWorld.solid(Bodies.circle(endI.x, top + h / 2, w * 0.45, { isStatic: true }));
   }
 
   const rnd = seeded(7);

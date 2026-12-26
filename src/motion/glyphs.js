@@ -16,10 +16,26 @@ export const SPACE = 6;
 // The real dot on Inter Tight's i: 27.26 wide, its centre 26.87 above the x-height.
 export const TITTLE = { size: 27.26, y: -26.87 };
 
-// Shifter, the mascot that stands on the i. Off for now: the i gets its real dot back instead.
+// Shifter, the mascot that stands on the i. Off for now: the i gets the c* mark's star instead.
 export const SHIFTER = false;
 
-// The real dot, in the i's own units, as a path so it can join the i's outline.
-const R = TITTLE.size / 2;
-const CX = GLYPHS.i.w / 2;
-export const DOT_D = `M${CX - R} ${TITTLE.y}A${R} ${R} 0 1 0 ${CX + R} ${TITTLE.y}A${R} ${R} 0 1 0 ${CX - R} ${TITTLE.y}Z`;
+// The star of the c* mark (components/logo.tsx), in that mark's own units: absolute M, V, H, L and Z only.
+export const STAR = "M74.49 39.47V32.91H70.29V39.47L64.36 37.16L62.94 41.21L69.03 43.25L65.15 48.4L68.66 50.97L72.34 45.56L76.22 50.97L79.69 48.4L75.8 43.25L82 41.21L80.58 37.16Z";
+
+// The star as the dot of the i, in the i's own units. Its top arm stands over the middle of the stem.
+// over is how far its right tip reaches past the i, so a word can leave room for it.
+const BOX = { left: 62.94, right: 82, top: 32.91, bottom: 50.97, hub: 72.39 };
+const K = 50 / (BOX.right - BOX.left);
+const GAP = 9;
+const sx = (x) => +(GLYPHS.i.w / 2 + (x - BOX.hub) * K).toFixed(2);
+const sy = (y) => +((y - BOX.bottom) * K - GAP).toFixed(2);
+export const DOT = {
+  left: sx(BOX.left),
+  right: sx(BOX.right),
+  top: sy(BOX.top),
+  bottom: sy(BOX.bottom),
+  over: sx(BOX.right) - GLYPHS.i.w,
+  d: STAR.replace(/([MLHV])([\d.]+)(?: ([\d.]+))?/g, (_, c, a, b) => (
+    c === "V" ? `V${sy(+a)}` : c === "H" ? `H${sx(+a)}` : `${c}${sx(+a)} ${sy(+b)}`
+  )),
+};
