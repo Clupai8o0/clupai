@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookiesLink } from "@/components/consent";
 import { Mark } from "@/components/wordmark";
 
 const COLUMNS = [
@@ -72,6 +73,7 @@ export default function SiteFooter()
         <span>© 2026 Samridh Limbu · trading as clupai</span>
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
+        <CookiesLink />
         <a className="site-ft-up" href="#main">Back to top</a>
       </div>
     </footer>

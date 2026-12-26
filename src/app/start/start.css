@@ -12,6 +12,64 @@ html:has(.fun) .nav {
   }
 }
 
+/* The cookie question (src/components/consent.tsx) on a phone: a short bar along the bottom.
+   The answers move up to stay clear of it, and the mascot waits there until it is answered. */
+@media (max-width: 720px) {
+  html:has(.fun-q):has(.consent) .f-body {
+    padding-bottom: calc(var(--consent-h, 112px) + 14px + env(safe-area-inset-bottom));
+  }
+
+  html:has(.fun-q):has(.consent) :is(.mv-stage, .mv-bubble) {
+    visibility: hidden;
+  }
+
+  html:has(.fun-q) .consent {
+    left: 6px;
+    right: 6px;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 12px;
+    width: auto;
+    padding: 9px 10px 10px;
+  }
+
+  html:has(.fun-q) .consent-k,
+  html:has(.fun-q) .consent-more {
+    display: none;
+  }
+
+  html:has(.fun-q) .consent-h {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  /* The paragraph's two visible parts sit in the grid on their own. */
+  html:has(.fun-q) .consent-p {
+    display: contents;
+    font-size: 13px;
+  }
+
+  html:has(.fun-q) .consent-p a {
+    grid-area: 1 / 2;
+    white-space: nowrap;
+  }
+
+  html:has(.fun-q) .consent-why {
+    grid-area: 2 / 1 / auto / -1;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  html:has(.fun-q) .consent-a {
+    grid-area: 3 / 1 / auto / -1;
+    margin-top: 8px;
+  }
+}
+
 .fun {
   position: relative;
   isolation: isolate;

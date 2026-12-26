@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useConsent } from "@/components/consent";
 import { questions } from "@/lib/risk-check";
 
 // The first question of the risk check, offered in a small card a few seconds after a page opens.
@@ -33,12 +34,14 @@ function remember()
 export default function StartNudge()
 {
   const pathname = usePathname();
+  const consentOpen = useConsent().open;
   const [shown, setShown] = useState(false);
   const [gone, setGone] = useState(false);
   const onFunnel = pathname.startsWith("/start");
+  const visible = shown && !consentOpen;
 
   useEffect(() => {
-    if (onFunnel || gone || closedBefore()) {
+    if (consentOpen || onFunnel || gone || closedBefore()) {
       return;
     }
     // On the home page the same question is already on screen in its own section; don't stack a copy over it.
@@ -64,10 +67,10 @@ export default function StartNudge()
         watch.disconnect();
       }
     };
-  }, [onFunnel, gone, pathname]);
+  }, [consentOpen, onFunnel, gone, pathname]);
 
   useEffect(() => {
-    if (!shown) {
+    if (!visible) {
       return;
     }
     const onKey = (e: KeyboardEvent) => {
@@ -77,7 +80,7 @@ export default function StartNudge()
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [shown]);
+  }, [visible]);
 
   // Closing and answering both put it away for the visit, so going back from /start doesn't bring it back.
   function close()
@@ -92,7 +95,7 @@ export default function StartNudge()
   }
 
   return (
-    <aside className={`nudge${shown ? " is-on" : ""}`} aria-labelledby="nudge-h" aria-hidden={!shown} inert={!shown}>
+    <aside className={`nudge${visible ? " is-on" : ""}`} aria-labelledby="nudge-h" aria-hidden={!visible} inert={!visible}>
       <div className="nudge-top">
         <p className="nudge-k">Build Risk Check · about two minutes</p>
         <button type="button" className="nudge-x" onClick={close} aria-label="Close">

@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Consent from "@/components/consent";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import StartNudge from "@/components/start-nudge";
@@ -64,11 +64,6 @@ const jsonLd = {
   taxID: "56 228 849 452",
 };
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
-const SHOULD_LOAD_GA = Boolean(GA_MEASUREMENT_ID) && process.env.NODE_ENV !== "development";
-const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
-const SHOULD_LOAD_PIXEL = Boolean(META_PIXEL_ID) && process.env.NODE_ENV !== "development";
-
 // Runs before analytics. Moves name and email out of the address bar on the results
 // link from our email, so they never reach GA or the pixel. See src/lib/booking-link.ts.
 const STRIP_PREFILL = `(function(){var h=location.hash;if(location.pathname==="/start/result"&&h.indexOf("#p=")===0){try{sessionStorage.setItem("clupai-prefill",h.slice(3))}catch(e){}try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}})()`;
@@ -123,27 +118,6 @@ export default function RootLayout({
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        {SHOULD_LOAD_GA && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_MEASUREMENT_ID}');`}
-            </Script>
-          </>
-        )}
-        {SHOULD_LOAD_PIXEL && (
-          <Script id="meta-pixel" strategy="afterInteractive">
-            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','${META_PIXEL_ID}');
-fbq('track','PageView');`}
-          </Script>
-        )}
         {/* First load only, and only with motion on: covers the page until boot.js has staged it. */}
         <div className="loader" aria-hidden="true">
           <svg className="loader-star" viewBox="62.47 31.94 20 20">
@@ -162,6 +136,7 @@ fbq('track','PageView');`}
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <Consent />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

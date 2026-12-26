@@ -138,7 +138,10 @@ const sections: LegalSection[] = [
           page you view. The address of a result page includes the code for
           your answers, and a link from the idea toy includes the idea text, so
           those providers can receive them too. We don&rsquo;t put your name or
-          contact details in a page address that reaches them.
+          contact details in a page address that reaches them. Google Analytics,
+          and the Meta pixel if we turn it on, receive none of this unless you
+          say yes to them. See{" "}
+          <a href="#cookies-analytics">Cookies and analytics</a>.
         </p>
         <p>
           When you submit a form, we use your IP address for a short time to
@@ -152,8 +155,10 @@ const sections: LegalSection[] = [
           you left off. Once you send it, the name, email address and mobile
           number you entered are kept for that browser tab so the booking form
           arrives filled in. For that tab we also keep the idea from the toy and
-          whether you closed the check prompt. Clearing the site&rsquo;s data in
-          your browser removes all of it.
+          whether you closed the check prompt. Your answer to the cookie
+          question is kept in your browser too, so we don&rsquo;t ask on every
+          visit. Clearing the site&rsquo;s data in your browser removes all of
+          it.
         </p>
         <p>
           If the check offers you a call, the link in your results email carries
@@ -290,37 +295,49 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          We measure traffic and site speed with Vercel Analytics, Vercel Speed
-          Insights and Google Analytics. Google Analytics sets cookies in your
-          browser. The Vercel tools don&rsquo;t use cookies. We also tell Google
-          Analytics when a check is finished or a call is booked, without your
-          name or contact details.
+          We measure traffic and site speed with Vercel Analytics and Vercel
+          Speed Insights. They run on every visit and don&rsquo;t use cookies.
         </p>
         <p>
-          You can control or delete cookies through your browser settings, and
-          you can opt out of Google Analytics using the{" "}
-          <a
-            href="https://tools.google.com/dlpage/gaoptout"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Google Analytics Opt-out Browser Add-on
-          </a>
-          . The site still works if you block analytics cookies.
+          Google Analytics sets cookies, so we ask first. It loads only if you
+          say yes when the site asks. If you say no, or don&rsquo;t answer, it
+          stays off, and the site works the same either way. When it&rsquo;s on,
+          it shows us which pages get read, and we also tell it when a check is
+          finished or a call is booked, without your name or contact details.
+        </p>
+        <p>
+          We keep your answer in your browser and ask again after about six
+          months. You can change it at any time with the Cookies link at the
+          bottom of the page. If you switch to no, we delete the cookies these
+          tools set for this site.
         </p>
         <p>
           If we run ads on Meta, we turn on the Meta pixel to measure them. It
-          sets its own cookie and tells Meta when someone visits the site,
-          finishes the check or books a call, along with the address of the
-          page, so Meta can match that to people who saw our ads. We don&rsquo;t
-          send it your name, email address or phone number. You can manage this
-          in your{" "}
+          comes under the same question and loads only after a yes. A yes given
+          before the pixel was added doesn&rsquo;t count for it, so we ask
+          again. The pixel sets its own cookie and tells Meta when someone
+          visits the site, finishes the check or books a call, along with the
+          address of the page, so Meta can match that to people who saw our ads.
+          We don&rsquo;t send it your name, email address or phone number. You
+          can also manage this in your{" "}
           <a
             href="https://www.facebook.com/adpreferences"
             target="_blank"
             rel="noopener noreferrer"
           >
             Meta ad settings
+          </a>
+          .
+        </p>
+        <p>
+          You can also block or delete cookies in your browser settings, and
+          Google offers the{" "}
+          <a
+            href="https://tools.google.com/dlpage/gaoptout"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Analytics Opt-out Browser Add-on
           </a>
           .
         </p>
