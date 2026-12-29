@@ -904,6 +904,7 @@
     vw = innerWidth;
     vh = innerHeight;
     S.cx.x = clamp(S.cx.x, 0, vw); // a narrower window must not leave it off screen
+    S.cx.v = 0;
   });
   addEventListener("pointermove", (e) => {
     const dx = e.clientX - mouse.x;
@@ -1194,13 +1195,13 @@
     const up = clamp(1 - mouse.y / vh, 0, 1);
     let hTarget = 0.9 + up * 0.16 - S.sleep.x * 0.08 - Math.min(pet, 1) * 0.05 + clamp(S.near.x, 0, 1) * 0.12; // stretches up to meet you, like on the site
     if (!inside) {
-      hTarget = 0.42;
+      hTarget = 0.72;
     }
     // toy: full = sits taller, hungry = sinks; stretches up for a treat
     hTarget += (clamp(fullness, 0, 1) - 0.5) * 0.14 + (food.active ? 0.12 : 0);
     hTarget -= isGrumpy() ? 0.06 : 0;
     if (now < hideUntil) {
-      hTarget = 0.6; // booped too much: ducks down
+      hTarget = 0.66; // booped too much: ducks down
     }
     step(S.h, hTarget, 150, 11, dt);
 
@@ -1342,7 +1343,7 @@
     let lyp = -(g.ry - insetN) * Math.cos(aN);
     // keep the whole face (eyes + blush) inside the oval and on screen
     const hw = spread / 2 + r * 3.4;
-    const hh = r * 2.7;
+    const hh = Math.min(r * 2.7, g.ry * 0.39); // ducked: the face rides nearer the top, so its eyes still peek out
     // height first, then as far sideways as the oval is wide at the top of the eyes, so a turned head doesn't slide down
     const fitOval = () => {
       const maxY = Math.max(0, g.ry - hh);
