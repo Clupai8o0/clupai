@@ -903,7 +903,8 @@
   addEventListener("resize", () => {
     vw = innerWidth;
     vh = innerHeight;
-    S.cx.x = clamp(S.cx.x, 0, vw); // a narrower window must not leave it off screen
+    const half = blobGeometry(0).rx * 0.6; // same margin as when it follows the cursor
+    S.cx.x = clamp(S.cx.x, Math.min(vw / 2, half), Math.max(vw / 2, vw - half)); // a narrower window must not leave it off screen
     S.cx.v = 0;
   });
   addEventListener("pointermove", (e) => {
@@ -1002,7 +1003,7 @@
   const FOLLOW = 0.8;  // how far ahead it chases, in body widths: sets its top speed
   function blobGeometry(t)
   {
-    const W = Math.min(vw < 600 ? clamp(vw * 0.4, 140, 170) : clamp(vw * 0.14, 170, 210), vh * 0.6);
+    const W = Math.min(vw < 600 ? clamp(vw * 0.4, 140, 170) : clamp(vw * 0.14, 170, 210), Math.max(40, vh * 0.6));
     const sl = clamp(S.sleep.x, 0, 1);
     const breath = REDUCED ? 0 : Math.sin(t * 1.7) * 0.014 * (1 - sl) + Math.sin(t * 0.85) * 0.038 * sl;
     const speed = clamp(Math.abs(S.cx.v) / 4000, 0, 0.08);
