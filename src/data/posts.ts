@@ -423,7 +423,7 @@ export const posts: Post[] = [
       { type: "h2", text: "How the connection works" },
       {
         type: "p",
-        text: "Tempo offers its features to Claude through MCP, the Model Context Protocol, a standard way for a chat model to call an app’s functions. You add Tempo to Claude as a custom connector and sign in with Google. Tempo’s settings page shows the address and the steps. After that, Claude can use 40 Tempo tools for reading and logging training.",
+        text: "Tempo offers its features to Claude through MCP, the Model Context Protocol, a standard way for a chat model to call an app’s functions. You add Tempo to Claude as a custom connector and sign in with Google. Tempo’s settings page shows the address and the steps. After that, Claude can use 54 Tempo tools for reading and logging training.",
       },
       {
         type: "p",
@@ -471,7 +471,7 @@ export const posts: Post[] = [
       {
         type: "list",
         items: [
-          "Tempo is live at tempo.clupai.com. You can log on its own web screens or through Claude, and planning a workout ahead works through Claude today.",
+          "Tempo is live at tempo.clupai.com. You can log on its own web screens or through Claude. Planning a workout ahead works through Claude today, and its planning screens on the web aren’t done yet.",
           "nomnom was deployed in August 2026. We retired it in December 2026, and its code is still public.",
           "Glow Up, a health game for a household, was retired in December 2026. When we wrote this in November, no real Claude or ChatGPT chat had connected to it.",
         ],

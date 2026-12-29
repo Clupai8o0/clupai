@@ -192,6 +192,10 @@ export const cases: CaseStudy[] = [
         title: "Next: phone apps",
         body: "We’re building Tempo as Android and iPhone apps too. They run on our own phones today and aren’t in the app stores yet.",
       },
+      {
+        title: "Still being finished",
+        body: "Planning a workout ahead works through Claude today. Its planning screens on the web aren’t done yet.",
+      },
     ],
     media: [
       { src: "/products/tempo/connector.webp", type: "image", label: "Adding Tempo to Claude, from Settings. Taken on a test copy, so its address is blurred" },
