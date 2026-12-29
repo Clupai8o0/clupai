@@ -122,12 +122,16 @@ function Shelf({ items, bay, children }: { items: Product[]; bay: number; childr
 const tallest = (items: Product[]) => Math.max(...items.map((p) => (SIZE[p.slug] ?? [0, 24])[1]));
 
 // The in-the-works boxes sit on lower shelves, at most five to a shelf, so none of them gets squeezed thin.
-// Shelves are filled as evenly as they can be, shorter ones first, so a phone's odd box out lands at the very end.
+// Shelves are filled as evenly as they can be, even-sized ones first, so a phone's odd box out lands at the very end.
 const PER_SHELF = 5;
 const shelves = Math.ceil(inWork.length / PER_SHELF);
-const lower = Array.from({ length: shelves }, (_, i) => {
-  const from = Math.floor((i * inWork.length) / shelves);
-  return inWork.slice(from, Math.floor(((i + 1) * inWork.length) / shelves));
+const shelfSizes = Array.from(
+  { length: shelves },
+  (_, i) => Math.floor(((i + 1) * inWork.length) / shelves) - Math.floor((i * inWork.length) / shelves),
+).sort((a, b) => (a % 2) - (b % 2));
+const lower = shelfSizes.map((size, i) => {
+  const from = shelfSizes.slice(0, i).reduce((sum, n) => sum + n, 0);
+  return inWork.slice(from, from + size);
 });
 
 export default function ProductsPage()
