@@ -149,8 +149,8 @@ export const cases: CaseStudy[] = [
     name: "Tempo",
     group: "product",
     role: "Our own product",
-    line: "Log your workouts, see your progress, and let Claude read and log them for you.",
-    when: "Apr 2026 → Aug 2026",
+    line: "Log your workouts, see your progress, and let Claude or ChatGPT read and log them for you.",
+    when: "Apr 2026 → now",
     status: "Released",
     url: { href: "https://tempo.clupai.com", label: "tempo.clupai.com" },
     picture: {
@@ -160,8 +160,8 @@ export const cases: CaseStudy[] = [
     facts: [
       { k: "Live since", v: "August 2026" },
       { k: "Library", v: "873 exercises, from an open dataset" },
-      { k: "Claude tools", v: "40, from finding an exercise to undoing a set" },
-      { k: "Checks", v: "353 automated tests on the API" },
+      { k: "Claude tools", v: "54, from finding an exercise to undoing a set" },
+      { k: "Now", v: "The web app is live. Android and iPhone apps are in development and not in the app stores" },
     ],
     problem: [
       "Every new Claude chat started from nothing. Last week’s training was gone by the next conversation.",
@@ -173,7 +173,7 @@ export const cases: CaseStudy[] = [
         body: "The web app and Claude read and write the same training history. Tell Claude “log today’s push session, 3×5 bench at 80 kg” and it’s in the browser when you open it.",
       },
       {
-        title: "40 tools for Claude",
+        title: "54 tools for Claude",
         body: "Claude can find exercises, log and edit sets, plan a session and tick it off, and read your progress. You add Tempo as a connector in Claude’s settings and sign in with Google to let it in.",
       },
       {
@@ -189,8 +189,8 @@ export const cases: CaseStudy[] = [
         body: "Every feature lives in one shared layer that the app and the Claude tools both call. Tests check that the main Claude tools return exactly what the app does.",
       },
       {
-        title: "Still being finished",
-        body: "Planning a workout ahead works through Claude today. Its web screens aren’t done yet.",
+        title: "Next: phone apps",
+        body: "We’re building Tempo as Android and iPhone apps too. They run on our own phones today and aren’t in the app stores yet.",
       },
     ],
     media: [
@@ -201,13 +201,66 @@ export const cases: CaseStudy[] = [
     stack: "Next.js, FastAPI, Postgres",
   },
   {
+    slug: "digest",
+    name: "Digest",
+    group: "product",
+    role: "Our own product",
+    line: "One list for your AI bots’ questions, drafts and alerts, where you answer and the bot that asked does the work.",
+    when: "Dec 2026 → now",
+    status: "Live",
+    url: { href: "https://digest.clupai.com", label: "digest.clupai.com" },
+    picture: {
+      src: "/products/digest/mac-list.webp",
+      alt: "Digest on a Mac, with sample data: seven things waiting on the left, and a draft reply open on the right.",
+    },
+    facts: [
+      { k: "Open since", v: "21 December 2026, free to sign up" },
+      { k: "Works on", v: "Any browser, Macs on macOS 15 or later, and phones on Android 8 or later" },
+      { k: "Works with", v: "AI tools that support MCP, a common way to connect AI to other software" },
+      { k: "Now", v: "The web app is live. The Mac and Android apps download from our site, not an app store. The iPhone app isn’t out yet" },
+    ],
+    problem: [
+      "Every AI bot has its own way of getting your attention. Run a few and you spend the day checking different places for the one question that’s holding things up.",
+      "Saying yes carries a risk too. A bot can rewrite a draft while you’re still reading the old one.",
+    ],
+    built: [
+      {
+        title: "One list for every bot",
+        body: "Each item shows which bot is asking and when it’s due, if there’s a date. Drafts, questions, jobs and events each get their own kind of card, with the answers as buttons. The same list shows in the browser and in the apps.",
+      },
+      {
+        title: "A yes counts for those words only",
+        body: "You can read a draft in full and edit it before you approve. Your approval carries the text you read. If the bot has changed the draft since, Digest turns the approval down and asks you to read the new one.",
+      },
+      {
+        title: "The bots do the work",
+        body: "Digest runs no AI and can’t send an email or buy anything itself. It keeps your answer until the bot collects it, and you can undo it until then. Many bots only check in every so often, so the work starts when yours next does.",
+      },
+      {
+        title: "One question at a time",
+        body: "Focus, in the Mac and Android apps, shows one item and hides the rest of the list. On a Mac you can also move through the list and answer from the keyboard.",
+      },
+      {
+        title: "Each AI has its own key",
+        body: "One AI can run several bots, each with its own name and colour. Disconnect an AI and its key stops working, while the others carry on.",
+      },
+    ],
+    media: [
+      { src: "/products/digest/mac-focus.webp", type: "image", label: "Focus on the Mac: one draft, nothing else. Sample data" },
+      { src: "/products/digest/android-list.webp", type: "image", label: "The same list on Android. Sample data" },
+      { src: "/products/digest/iphone-list.webp", type: "image", label: "The iPhone app, which isn’t out yet. Sample data" },
+    ],
+    stack: "Python, Postgres, Swift, Kotlin, MCP",
+  },
+  {
     slug: "flowerpress",
     name: "Flowerpress",
     group: "product",
     role: "Our own product",
-    line: "A free journal for Android. It opens on a blank page, and every note you finish grows into a plant in your garden.",
+    line: "A journal for Android and iPhone. It opens on a blank page, and every note you finish grows into a plant in your garden.",
     when: "Nov 2026 → now",
     status: "Waitlist open",
+    clear: true,
     url: { href: "https://flowerpress.clupai.com", label: "flowerpress.clupai.com" },
     picture: {
       src: "/products/flowerpress/desktop.webp",
@@ -216,8 +269,8 @@ export const cases: CaseStudy[] = [
     facts: [
       { k: "Started", v: "2 November 2026. The waitlist page went live four days later" },
       { k: "Price", v: "Free, with no account needed" },
-      { k: "Runs on", v: "Android 9 or newer" },
-      { k: "Now", v: "Waitlist open. The Play Store release is next" },
+      { k: "Built for", v: "Android 9 or newer, and iPhones on iOS 17 or newer" },
+      { k: "Now", v: "Waitlist open. Both apps are built, and neither is in an app store yet" },
     ],
     problem: [
       "Journaling often takes too many steps before the first word. Every step is a chance to close the app and not write at all.",
@@ -242,7 +295,7 @@ export const cases: CaseStudy[] = [
       },
       {
         title: "Fast to open, on purpose",
-        body: "We built it natively for Android, in Kotlin, instead of with a cross-platform toolkit. For a journal, how quickly the page appears is the product.",
+        body: "We built it natively twice, in Kotlin for Android and in Swift for iPhone, instead of with a cross-platform toolkit. For a journal, how quickly the page appears is the product.",
       },
     ],
     media: [
@@ -250,7 +303,7 @@ export const cases: CaseStudy[] = [
       { src: "/products/flowerpress/flowerpress-write.webp", type: "image", label: "A new note. The vine grows as you write" },
       { src: "/products/flowerpress/flowerpress-garden.webp", type: "image", label: "A plant for each day you wrote; a mark where a freeze kept the streak" },
     ],
-    stack: "Kotlin, Jetpack Compose, Next.js, Postgres",
+    stack: "Kotlin, Jetpack Compose, Swift, Next.js, Postgres",
   },
   {
     slug: "slowsky",
@@ -309,12 +362,114 @@ export const cases: CaseStudy[] = [
     stack: "TypeScript, Vite, Vercel, Claude API",
   },
   {
+    slug: "clearroll",
+    name: "Clearroll",
+    group: "product",
+    role: "Our own product",
+    line: "Clear out your phone’s photos by swiping: left to bin, right to keep.",
+    when: "Nov 2026 → now",
+    status: "In the works",
+    clear: true,
+    url: { href: "https://clearroll.clupai.com", label: "clearroll.clupai.com" },
+    picture: {
+      src: "/products/clearroll/banner.webp",
+      alt: "The Clearroll name in big black letters on lime green, with a crumpled receipt, a blurry photo, a lake and a dog around it.",
+    },
+    facts: [
+      { k: "Started", v: "November 2026" },
+      { k: "Phones", v: "Built for Android 11 or newer, and iPhones on iOS 17 or newer" },
+      { k: "Pictures", v: "Every photo shown here is AI-made, never a real one" },
+      { k: "Now", v: "Version 1.0.0 runs on our own phones. It isn’t in either app store yet" },
+    ],
+    problem: [
+      "A camera roll fills up with receipts, blurry shots and five tries at the same picture. Going through it all is a chore, so it’s easy to put off.",
+      "Deleting is also a little scary. One wrong tap shouldn’t cost you a photo you wanted.",
+    ],
+    built: [
+      {
+        title: "One photo, one swipe",
+        body: "Swipe left to bin a photo, right to keep it. Clearroll remembers each choice, so you can stop and carry on later. Binned photos wait in a pile, so your phone asks you to confirm a batch, not every swipe.",
+      },
+      {
+        title: "A wrong swipe isn’t final",
+        body: "You can undo a swipe, and binned photos go to your phone’s own bin for about 30 days. On Android you can restore them inside Clearroll. On iPhone you do it in the Photos app, because Apple doesn’t let other apps do it.",
+      },
+      {
+        title: "Keep the best of the bunch",
+        body: "Twins groups shots that look nearly the same and were taken within 10 minutes of each other, plus exact copies. It suggests one to keep, and you choose. Each scan covers your newest 2,000 photos.",
+      },
+      {
+        title: "Folders your phone already understands",
+        body: "Open a folder and swipe right on the photos that belong in it. On Android it’s a real folder that your gallery sees too. On iPhone it’s an album in Photos.",
+      },
+      {
+        title: "Your photos aren’t uploaded",
+        body: "There’s no account, no ads and no tracking, and Clearroll never uploads your photos. The Android app doesn’t even ask for permission to use the internet. It does need access to all your photos, because it goes through the whole camera roll.",
+      },
+    ],
+    media: [
+      { src: "/products/clearroll/bin-swipe.webp", type: "image", label: "On iPhone: swiping a receipt into the bin, with the next photo behind it. The photos are AI-made" },
+      { src: "/products/clearroll/twins.webp", type: "image", label: "On Android: three near-identical dog photos, one to keep and two to bin. The photos are AI-made" },
+    ],
+    stack: "Kotlin, Jetpack Compose, Swift, SwiftUI, SQLite",
+  },
+  {
+    slug: "clupiler",
+    name: "Clupiler",
+    group: "product",
+    role: "Our fork of MonoCode, by Nick",
+    line: "Our version of MonoCode, a Mac app that runs AI coding tools side by side, with phone apps for answering them.",
+    when: "Oct 2026 → now",
+    status: "In the works",
+    url: { href: "https://github.com/Clupai8o0/clupiler", label: "github.com/Clupai8o0/clupiler" },
+    picture: {
+      src: "/products/clupiler/desktop.webp",
+      alt: "Clupiler on a Mac with two chats side by side. Claude has fixed a bug and waits for permission to run the tests. Codex has reviewed the fix.",
+    },
+    facts: [
+      { k: "Built on", v: "MonoCode by Nick and its contributors, open source under the MIT licence. We aren’t affiliated with them" },
+      { k: "From MonoCode", v: "Chats in tabs and side by side, the editor, and separate copies of the code for parallel jobs" },
+      { k: "For", v: "Developers on a Mac who already use tools like Claude Code or Codex" },
+      { k: "Now", v: "The code is public, but there’s no release or download yet. To try it, you build it yourself" },
+    ],
+    problem: [
+      "MonoCode, by Nick, already put several AI coding tools in one window. We started from its code and kept going. Clupiler is a separate version, and we aren’t affiliated with MonoCode.",
+      "The tools still stop to ask things, such as whether they may run a command. If you’ve left your desk, the work waits until you’re back.",
+    ],
+    built: [
+      {
+        title: "Answer from your phone",
+        body: "When a tool needs a yes or no, you can answer from an iPhone or Android phone, or read what changed. MonoCode has its own phone app, and ours are separate. They run on our own phones for now, and the newest parts haven’t been tried on real phones yet.",
+      },
+      {
+        title: "A go-between that can’t read messages",
+        body: "Your phone and computer can reach each other through a small server you run on your own Cloudflare account. Messages are locked before they leave either end, so the server passes them on without being able to read them.",
+      },
+      {
+        title: "Chats that message each other",
+        body: "One chat can send a message to another, even in a different project. A feed shows what they said, so you can follow it.",
+      },
+      {
+        title: "Choose who builds and who reviews",
+        body: "You pick which AI model writes the code and which one checks it. If a plan you pay for is about to reset, Clupiler uses that one first.",
+      },
+      {
+        title: "Your steps, and the cost",
+        body: "When part of a job is yours, the tool lists the steps beside the chat. A separate panel estimates what each project’s AI use would cost at pay-as-you-go prices. It’s an estimate, not a bill.",
+      },
+    ],
+    media: [
+      { src: "/products/clupiler/desktop.webp", type: "image", label: "The Mac app with made-up chats: Claude waits for a yes, Codex has finished its review" },
+    ],
+    stack: "TypeScript, React, Tauri, Rust, Swift, Kotlin, Cloudflare Workers",
+  },
+  {
     slug: "govchat",
     name: "GovChat",
     group: "product",
     role: "Our own product",
     line: "Ask in plain English and find Australian government datasets, with sources.",
-    when: "Aug 2025 → Dec 2025",
+    when: "Aug 2025 → now",
     status: "In the works",
     picture: {
       src: "/products/govchat/trust.webp",
@@ -324,7 +479,7 @@ export const cases: CaseStudy[] = [
       { k: "Award", v: "A GovHack 2025 winner" },
       { k: "Covers", v: "2,016 government datasets" },
       { k: "Team", v: "A GovHack team project. We wrote the frontend and about half of the API" },
-      { k: "Now", v: "The live demo is offline until we repair its search" },
+      { k: "Now", v: "The demo is offline. We started a rebuild in December 2026, and it isn’t live yet" },
     ],
     problem: [
       "Australia publishes thousands of useful datasets, but finding the right one means knowing what it’s called and which agency holds it.",
@@ -367,6 +522,7 @@ export const cases: CaseStudy[] = [
       { k: "Runs on", v: "macOS, with a web editor" },
       { k: "Version", v: "v0.3, free and open source" },
       { k: "Privacy", v: "No telemetry. Works fully local with no account" },
+      { k: "Now", v: "v0.3 is the one you can download. The next version is built and not released yet" },
     ],
     problem: [
       "The rule you set last week disappears the moment you’re stressed. Reminders get swiped away.",
@@ -379,6 +535,10 @@ export const cases: CaseStudy[] = [
       {
         title: "Rewritten properly",
         body: "The first version was a web app in a wrapper. We rebuilt it as a native Mac app so it’s small and quick to open: about 3 MB, down from about 30.",
+      },
+      {
+        title: "Next: Mac, iPhone and Android",
+        body: "The next version is a daily checklist that takes over your screen until you tick things off or press “Not now”. We’ve built it as native apps for Mac, iPhone and Android. It runs on our own devices and isn’t released yet.",
       },
     ],
     media: [
@@ -404,7 +564,7 @@ export const cases: CaseStudy[] = [
     },
     facts: [
       { k: "For", v: "Developers, and it’s how we run our own builds" },
-      { k: "Works with", v: "Six AI coding tools" },
+      { k: "Works with", v: "Eight AI coding tools: Claude Code, Codex, OpenCode, DeepSeek, Kimi, Grok Build, Antigravity and Cursor Agent" },
       { k: "Cost", v: "US$0.33 a task at low effort against US$0.90 at the highest, in our own benchmark (Sep 2026)" },
     ],
     problem: [
@@ -435,14 +595,13 @@ export const cases: CaseStudy[] = [
     line: "Books your tasks into the next two weeks and learns how long they really take.",
     when: "Mar 2026 → now",
     status: "In the works",
-    url: { href: "https://kairos.clupai.com", label: "kairos.clupai.com" },
     picture: {
       src: "/products/kairos/week.webp",
       alt: "Kairos’s week view, with tasks booked into a calendar.",
     },
     facts: [
       { k: "Plans", v: "The next 14 days, around fixed events" },
-      { k: "Checks", v: "306 automated tests" },
+      { k: "Checks", v: "353 automated tests" },
       { k: "Now", v: "A rebuild from October 2026. It runs locally and isn’t live yet" },
     ],
     problem: [
@@ -469,20 +628,21 @@ export const cases: CaseStudy[] = [
   {
     slug: "nomnom",
     name: "nomnom",
-    group: "product",
+    group: "earlier",
     role: "Our own product",
     line: "A calorie tracker you fill in by sending Claude a photo of your meal.",
-    when: "Aug 2026 → now",
-    status: "In the works",
-    url: { href: "https://nomnom.clupai.com", label: "nomnom.clupai.com" },
+    when: "Aug 2026 → Dec 2026",
+    status: "Retired Dec 2026",
+    url: { href: "https://github.com/Clupai8o0/nomnom", label: "The code, on GitHub" },
     picture: {
       src: "/work/nomnom/hero.webp",
       alt: "nomnom’s Today page: 527 kcal logged, 1,773 left of 2,300, with protein, carbs and fat below.",
     },
     facts: [
-      { k: "Live since", v: "August 2026" },
+      { k: "Ran", v: "August to December 2026" },
       { k: "Food data", v: "8,114 foods from the USDA’s database" },
-      { k: "Built for", v: "Ourselves. Sign-up is off" },
+      { k: "Built for", v: "Ourselves" },
+      { k: "Now", v: "Retired in December 2026 and taken offline. The code is public and archived" },
     ],
     problem: [
       "We weren’t going to type four foods into a form three times a day. We wanted to log a meal by sending a photo of it.",
@@ -502,8 +662,8 @@ export const cases: CaseStudy[] = [
         body: "Each entry keeps its own numbers, so updating the food database never changes a day you’ve already logged.",
       },
       {
-        title: "Next: two weeks of real use",
-        body: "The Claude connection isn’t on a phone yet. Before we write more code, we’ll use it for a fortnight to see if logging by photo sticks.",
+        title: "Retired in December 2026",
+        body: "We built nomnom for ourselves. We retired it in December 2026 and took the site down. The code stays public on GitHub.",
       },
     ],
     media: [
@@ -516,11 +676,12 @@ export const cases: CaseStudy[] = [
   {
     slug: "glow-up",
     name: "Glow Up",
-    group: "product",
+    group: "earlier",
     role: "Our own product",
     line: "A health game for a household. The plan: log meals, weight and workouts by chatting with Claude or ChatGPT.",
-    when: "Nov 2026 → now",
-    status: "In the works",
+    when: "Nov 2026 → Dec 2026",
+    status: "Retired Dec 2026",
+    url: { href: "https://github.com/Clupai8o0/glow-up", label: "The code, on GitHub" },
     picture: {
       src: "/work/glow-up/hero.webp",
       alt: "Glow Up’s Today screen in a design preview: Level 7, 12 days in a row, a trail through painted hills, and dinner as the next thing to log.",
@@ -528,7 +689,7 @@ export const cases: CaseStudy[] = [
     facts: [
       { k: "Started", v: "November 2026" },
       { k: "Checks", v: "144 automated tests" },
-      { k: "Now", v: "Sign-in is live. Logging and the phone app aren’t public yet" },
+      { k: "Now", v: "Retired in December 2026 and taken offline. The code is public and archived" },
     ],
     problem: [
       "Our bet: tracking apps feel like a chore and get dropped, but sending a chat message is easy, and logging next to someone at home may keep you at it.",
@@ -536,7 +697,7 @@ export const cases: CaseStudy[] = [
     built: [
       {
         title: "Log by chatting",
-        body: "You tell Claude or ChatGPT what you ate, weighed or did, and it saves it to Glow Up. Both chats go through one set of rules, and a test checks they agree. So far this runs on a preview copy, and no real chat has connected yet.",
+        body: "You tell Claude or ChatGPT what you ate, weighed or did, and it saves it to Glow Up. Both chats go through one set of rules, and a test checks they agree.",
       },
       {
         title: "One login for the household",
@@ -547,8 +708,8 @@ export const cases: CaseStudy[] = [
         body: "A chat can read a photo of a meal, but Glow Up stores only the text and a calorie guess. If a chat sends the photo itself, Glow Up refuses it.",
       },
       {
-        title: "The game comes next",
-        body: "Levels and rewards run only in a design preview so far, with a made-up household. They aren’t connected to real logs yet.",
+        title: "Retired in December 2026",
+        body: "The levels and rewards shown here come from a design preview with a made-up household. We retired Glow Up in December 2026 and took it offline. The code stays public on GitHub.",
       },
     ],
     media: [

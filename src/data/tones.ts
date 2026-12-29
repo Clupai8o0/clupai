@@ -16,6 +16,9 @@ const CASE_TONES: Record<string, string> = {
   morgue: "tone-ink",
   visatrack: "tone-red",
   slowsky: "tone-navy",
+  digest: "tone-red",
+  clearroll: "tone-yellow",
+  clupiler: "tone-ink",
 };
 
 export function caseTone(slug: string): string

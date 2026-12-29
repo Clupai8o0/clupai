@@ -321,11 +321,11 @@ export const posts: Post[] = [
       { type: "h2", text: "One set of rules for every tool" },
       {
         type: "p",
-        text: "cstack gives six AI coding tools the same rules: Claude Code, Codex, OpenCode, DeepSeek, Kimi and Grok Build. Change a rule once and all six read the new version.",
+        text: "cstack gives eight AI coding tools the same rules: Claude Code, Codex, OpenCode, DeepSeek, Kimi, Grok Build, Antigravity and Cursor Agent. Change a rule once and all eight read the new version.",
       },
       {
         type: "p",
-        text: "When one tool fails in a way another could repeat, we write the failure down as a rule. Every later session, in any of the six tools, checks the rules before it runs a command or edits a file. One rule came from a command that sets work aside: run in a shared project, it swept up other sessions’ unsaved work along with its own. Between 18 September and 27 October 2026 we added 85 rules like that. By 27 October, 76 were active and 9 had been retired.",
+        text: "When one tool fails in a way another could repeat, we write the failure down as a rule. Every later session, in any of the eight tools, checks the rules before it runs a command or edits a file. One rule came from a command that sets work aside: run in a shared project, it swept up other sessions’ unsaved work along with its own. Between 18 September and 27 October 2026 we added 85 rules like that. By 27 October, 76 were active and 9 had been retired.",
       },
       { type: "h2", text: "Each tool claims its files" },
       {
@@ -471,9 +471,9 @@ export const posts: Post[] = [
       {
         type: "list",
         items: [
-          "Tempo is live at tempo.clupai.com. Planning a workout ahead works through Claude today. Its web screens are half built and not live.",
-          "nomnom was deployed in August 2026. We haven’t yet given it the fortnight of real use on a phone that its plan calls for.",
-          "Glow Up, a health game for a household, is in the works. Its sign-in screens are live and meal logging runs on a separate preview copy. No real Claude or ChatGPT chat has connected to it yet.",
+          "Tempo is live at tempo.clupai.com. You can log on its own web screens or through Claude, and planning a workout ahead works through Claude today.",
+          "nomnom was deployed in August 2026. We retired it in December 2026, and its code is still public.",
+          "Glow Up, a health game for a household, was retired in December 2026. When we wrote this in November, no real Claude or ChatGPT chat had connected to it.",
         ],
       },
       {

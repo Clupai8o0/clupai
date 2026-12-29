@@ -25,12 +25,12 @@ const BOARD = [
   { name: "King Double Glazing", what: "A brand, a site and an instant price tool", part: "Built for a client", when: "2026", status: "Live", img: "/work/kdg/new/hero.webp", href: "/work/king-double-glazing" },
   { name: "Krishnaveni School", what: "A school website its staff run themselves", part: "Built for a client", when: "2026", status: "Live", img: "/work/krishnaveni/homepage.webp", href: "/work/krishnaveni-school" },
   { name: "Tempo", what: "Log your workouts and see your progress", part: "Our own product", when: "Aug 2026", status: "Released", img: "/products/tempo/dashboard.webp", href: "/work/tempo" },
-  { name: "nomnom", what: "Log a meal by sending Claude a photo", part: "Our own product", when: "Aug 2026", status: "In the works", img: "/work/nomnom/hero.webp", href: "/work/nomnom" },
+  { name: "Digest", what: "One list for everything your AI bots ask you", part: "Our own product", when: "Dec 2026", status: "Released", img: "/products/digest/mac-list.webp", href: "/work/digest" },
   { name: "cstack", what: "Keeps AI coding tools from clashing", part: "Our own product", when: "Sep 2026", status: "In the works", clear: true, img: "/products/cstack/cover.webp", href: "/work/cstack" },
   { name: "Acknowledgement Force", what: "Blocks your Mac until you read your own rules", part: "Our own product", when: "Jan 2026", status: "In the works", img: "/products/force/preview.webp", href: "/work/acknowledgement-force" },
   { name: "Kairos", what: "Books your tasks and learns how long they take", part: "Our own product", when: "Rebuilding", status: "In the works", img: "/products/kairos/week.webp", href: "/work/kairos" },
   { name: "morgue", what: "Web animations your AI tools can rebuild", part: "Our own product", when: "Waitlist", status: "In the works", img: "/products/morgue/desktop.webp", href: "/products/morgue" },
-  { name: "GovChat", what: "Find Australian government data in plain English", part: "Our own product", when: "Demo offline", status: "In the works", img: "/products/govchat/trust.webp", href: "/work/govchat" },
+  { name: "GovChat", what: "Find Australian government data in plain English", part: "Our own product", when: "Rebuilding", status: "In the works", img: "/products/govchat/trust.webp", href: "/work/govchat" },
 ];
 
 // The apps that play inside the word, in turn. The first is the chapter that comes next, so it's the one the word opens onto.

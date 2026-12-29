@@ -26,6 +26,9 @@ const nextConfig: NextConfig = {
       ["/writing/:path*", "/"],
       ["/apps", "/products"],
       ["/apps/:path*", "/products"],
+      // Retired products keep their story under /work.
+      ["/products/nomnom", "/work/nomnom"],
+      ["/products/glow-up", "/work/glow-up"],
       ["/work/dsec", "/work"],
       ["/work/cuts-and-shavez", "/work"],
       ["/work/thurman", "/work"],
