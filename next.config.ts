@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
       // Retired products keep their story under /work.
       ["/products/nomnom", "/work/nomnom"],
       ["/products/glow-up", "/work/glow-up"],
+      // Slowsky came off the site in Dec 2026, with its case study and blog post.
+      ["/products/slowsky", "/products"],
+      ["/work/slowsky", "/work"],
+      ["/blog/every-claim-needs-a-source", "/blog"],
       ["/work/dsec", "/work"],
       ["/work/cuts-and-shavez", "/work"],
       ["/work/thurman", "/work"],

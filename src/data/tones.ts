@@ -15,7 +15,6 @@ const CASE_TONES: Record<string, string> = {
   "glow-up": "tone-yellow",
   morgue: "tone-ink",
   visatrack: "tone-red",
-  slowsky: "tone-navy",
   digest: "tone-red",
   clearroll: "tone-yellow",
   clupiler: "tone-ink",
