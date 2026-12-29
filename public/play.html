@@ -108,7 +108,7 @@
   .bubble::after {
     content: "";
     position: absolute;
-    left: 26px;
+    left: var(--tx, 26px);
     bottom: -6px;
     width: 14px;
     height: 14px;
@@ -476,17 +476,6 @@
   let petTravel = 0;    // distance moved in the current stroke
   let lastG = null;
   const hearts = [];
-  // hunting the cursor (owner, 4 Dec): park it somewhere, or hang it up high, and the blob dives out of
-  // sight, pops up right under it with its mouth open and snaps shut. In the middle it chases it around instead.
-  // Mouse only: on a phone the "cursor" is wherever the last tap was.
-  const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const hunt = { phase: "", start: 0, next: performance.now() + 2500 };
-  const still = { x: mouse.x, y: mouse.y, since: performance.now() };
-  let highSince = 0;
-  let overUi = false;
-  let seenPointer = false; // where the cursor is means nothing until it has actually moved
-  let huntOpen = 0;
-  let reachHopAt = 0;
 
   // ---------- conversation ----------
   const bubble = $("bubble");
@@ -919,13 +908,6 @@
     const dx = e.clientX - mouse.x;
     mouse.x = e.clientX;
     mouse.y = e.clientY;
-    seenPointer = e.pointerType === "mouse"; // a pen or finger never sets off the ambush
-    overUi = !!(e.target.closest && e.target.closest(".top, a, button, input"));
-    if (Math.hypot(mouse.x - still.x, mouse.y - still.y) > 24) {
-      still.x = mouse.x;
-      still.y = mouse.y;
-      still.since = performance.now();
-    }
     const onBody = onBlob(e.clientX, e.clientY);
     if (onBody && lastG && Math.abs(dx) > 0.5) {
       const dir = Math.sign(dx);
@@ -1011,16 +993,21 @@
   });
 
   // ---------- geometry ----------
+  // the corner blob from the site (src/motion/peeker.js), a little bigger, with a much bigger face on it
+  // (owner, 30 Dec: "bigger eyes and mouth instead of bigger body")
+  const FACE = 0.066;  // eye size as a share of the body's width; the site's is 0.0425
+  const LOOK = 420;    // px away at which its eyes are turned all the way, same as the site's
+  const FOLLOW = 0.8;  // how far ahead it chases, in body widths: sets its top speed
   function blobGeometry(t)
   {
-    const W = clamp(vw * (vw < 600 ? 0.55 : 0.3), 200, 460); // smaller: Sam, 28 Nov "way too big"
+    const W = vw < 600 ? clamp(vw * 0.4, 140, 170) : clamp(vw * 0.14, 170, 210);
     const sl = clamp(S.sleep.x, 0, 1);
     const breath = REDUCED ? 0 : Math.sin(t * 1.7) * 0.014 * (1 - sl) + Math.sin(t * 0.85) * 0.038 * sl;
-    const speed = clamp(Math.abs(S.cx.v) / 1600, 0, 0.12);
-    const hs = Math.max(0.002, S.h.x * (1 + breath) * (1 - speed * 0.6)); // never a negative radius when it dives
+    const speed = clamp(Math.abs(S.cx.v) / 4000, 0, 0.08);
+    const hs = Math.max(0.002, S.h.x * (1 + breath) * (1 - speed * 0.6)); // never a negative radius
     const ws = (1 + (1 - S.h.x) * 0.45 - breath * 0.5 + sl * 0.05) * (1 + speed);
-    const base = vh + W * 0.04;
-    const h = Math.min(W * 0.4, vh * 0.55) * hs;
+    const base = vh + W * 0.083; // centre just under the edge, so its sides tuck in like the site's
+    const h = Math.min(W * 0.46, vh * 0.55) * hs;
     const cx = S.cx.x;
     const rx = W * 0.5 * ws;
     const ry = h;
@@ -1167,65 +1154,7 @@
       hand.press = 0;
       hand.frame = -1;
     }
-    // the middle of the screen: it keeps trying to reach you. Up high, or parked anywhere else: it hunts.
-    const centre = mouse.x > vw * 0.25 && mouse.x < vw * 0.75 && mouse.y > vh * 0.35 && mouse.y < vh * 0.75;
-    const high = mouse.y < vh * 0.35;
-    highSince = high ? highSince || now : 0;
-    const onIt = onBlob(mouse.x, mouse.y);
-    const free = FINE && !REDUCED && seenPointer && inside && !overUi && !food.active && !chomp && !petting && hand.vis.x <= 0.02 && S.sleep.x < 0.5 && !isGrumpy();
-    const calm = free && talk.mode === "idle" && document.activeElement !== refineIn;
-    if (!hunt.phase && calm && now > hunt.next && !onIt && lastG) {
-      const parked = !centre && now - still.since > 1400 && mouse.y < lastG.top - 30;
-      const hanging = highSince && now - highSince > 2500;
-      if (parked || hanging) {
-        hunt.phase = "dive";
-        hunt.start = now;
-      }
-    }
-    if (hunt.phase === "dive" || hunt.phase === "under" || hunt.phase === "pop") {
-      if (!calm) {
-        hunt.phase = ""; // something else needs it: it just comes back up where it is
-        hunt.next = now + 3000;
-      } else if (hunt.phase === "dive" && (S.h.x < 0.05 || now - hunt.start > 800)) {
-        // out of sight: creep over under the cursor
-        const hw = lastG.rx;
-        S.cx.x = clamp(mouse.x, Math.min(vw / 2, hw * 0.6), Math.max(vw / 2, vw - hw * 0.6));
-        S.cx.v = 0;
-        S.lean.x = S.lean.v = S.jig.x = S.jig.v = 0;
-        hunt.phase = "under";
-        hunt.start = now;
-      } else if (hunt.phase === "under" && now - hunt.start > 300) {
-        // a beat of nothing, then it launches
-        const hw = lastG.rx;
-        S.cx.x = clamp(mouse.x, Math.min(vw / 2, hw * 0.6), Math.max(vw / 2, vw - hw * 0.6));
-        S.h.v += 9;
-        S.eyeScale.v += 12;
-        hunt.phase = "pop";
-        hunt.start = now;
-      } else if (hunt.phase === "pop" && now - hunt.start > 380) {
-        const caught = onBlob(mouse.x, mouse.y) || (lastMouth && Math.hypot(mouse.x - lastMouth.x, mouse.y - lastMouth.y) < lastG.W * 0.2);
-        S.h.v -= 2.6;
-        if (caught) {
-          S.blush.v += 6;
-          chewUntil = now + 700;
-        }
-        showEmote(caught ? pick(["got you ._.", "nom.", "mine now."]) : pick(["so close.", "next time.", "you're fast.", "hmph. missed."]), 0);
-        hunt.phase = "snap";
-        hunt.start = now;
-      }
-    } else if (hunt.phase === "snap" && now - hunt.start > 700) {
-      hunt.phase = "";
-      hunt.next = now + 4000;
-      still.since = now; // it has to sit still again before the next try
-      highSince = high ? now : 0;
-    }
-    huntOpen = hunt.phase === "pop" ? 1 : 0;
-    const reaching = !hunt.phase && calm && centre && !onIt; // not while it talks or you type
-    if (reaching && now > reachHopAt) {
-      S.h.v += 2.2; // a little jump toward it
-      reachHopAt = now + 650 + Math.random() * 550;
-    }
-    const sleepy = inside && idle > (reaching ? 20 : 8) && !petting ? 1 : 0;
+    const sleepy = inside && idle > 8 && !petting ? 1 : 0;
     const drowsy = inside ? clamp((idle - 4) / 4, 0, 1) : 0;
     // small glances around while the cursor sits still
     if (idle > 1.5 && idle < 8 && now > glance.next) {
@@ -1235,22 +1164,23 @@
       glance.y = 0;
     }
 
-    // follow the cursor along the bottom, with lag
+    // follow the cursor along the bottom
     const halfW = lastG ? lastG.rx : vw * 0.28;
     const cxTarget = clamp(mouse.x, Math.min(vw / 2, halfW * 0.6), Math.max(vw / 2, vw - halfW * 0.6));
     // a treat in the air: scoot under it
     const chaseX = flying ? clamp(food.aimX != null ? food.aimX : food.x, halfW * 0.5, vw - halfW * 0.5) : null;
-    // lazy on purpose: it ambles after the cursor instead of snapping to it (owner, 4 Dec)
-    // reaching: it shuffles about under the cursor rather than sitting still
-    const reachX = reaching ? clamp(cxTarget + Math.sin(t * 1.9) * halfW * 0.3, halfW * 0.6, vw - halfW * 0.6) : cxTarget;
-    const cxGoal = flying ? chaseX : hunt.phase ? S.cx.x : inside ? reachX : S.cx.x;
-    step(S.cx, cxGoal, flying ? 70 : reaching ? 10 : 7, flying ? 13 : 5, dt);
+    // sets off the moment the cursor moves, then glides at one gentle speed: it only ever chases a point
+    // FOLLOW body widths away, so a far cursor can't fling it (owner, 30 Dec: "moves too fast")
+    const goal = flying ? chaseX : inside ? cxTarget : S.cx.x;
+    const leash = lastG ? lastG.W * FOLLOW : 180;
+    const cxGoal = flying || REDUCED ? goal : S.cx.x + clamp(goal - S.cx.x, -leash, leash);
+    step(S.cx, cxGoal, flying ? 70 : 14, flying ? 13 : 7.5, dt);
 
     const geoPrev = blobGeometry(t);
     const W = geoPrev.W;
     const rel = clamp(((flying ? food.x : mouse.x) - geoPrev.cx) / (W * 0.7), -1, 1);
     // lean toward the cursor, but drag behind when moving fast
-    const leanTarget = hunt.phase === "dive" || hunt.phase === "under" ? 0 : rel * W * (reaching ? 0.18 : 0.12) - S.cx.v * 0.06;
+    const leanTarget = rel * W * 0.12 - S.cx.v * 0.06;
     const sl = clamp(S.sleep.x, 0, 1);
     // asleep: slow side-to-side rock instead of leaning at the cursor
     const rock = REDUCED ? 0 : Math.sin(t * 0.42) * W * 0.035;
@@ -1261,7 +1191,7 @@
 
     // height: stretch up toward a high cursor, sink when sleepy or the cursor leaves
     const up = clamp(1 - mouse.y / vh, 0, 1);
-    let hTarget = 0.9 + up * 0.16 - S.sleep.x * 0.08 - Math.min(pet, 1) * 0.05 - clamp(S.near.x, 0, 1) * 0.07;
+    let hTarget = 0.9 + up * 0.16 - S.sleep.x * 0.08 - Math.min(pet, 1) * 0.05 + clamp(S.near.x, 0, 1) * 0.12; // stretches up to meet you, like on the site
     if (!inside) {
       hTarget = 0.42;
     }
@@ -1270,14 +1200,6 @@
     hTarget -= isGrumpy() ? 0.06 : 0;
     if (now < hideUntil) {
       hTarget = 0.6; // booped too much: ducks down
-    }
-    if (reaching) {
-      hTarget += 0.12;
-    }
-    if (hunt.phase === "dive" || hunt.phase === "under") {
-      hTarget = -0.12; // gone
-    } else if (hunt.phase === "pop") {
-      hTarget = 1.5; // as tall as it gets, still only half out
     }
     step(S.h, hTarget, 150, 11, dt);
 
@@ -1318,8 +1240,8 @@
     // eyes look at the cursor
     const fx = geoPrev.px;
     const fy = geoPrev.top + geoPrev.h * 0.3;
-    let lx = inside ? clamp((mouse.x - fx) / (vw * 0.45), -1, 1) + glance.x * drowsyGlance(idle) : 0;
-    let ly = inside ? clamp((mouse.y - fy) / (vh * 0.5), -1, 1) + glance.y * drowsyGlance(idle) : 0.6;
+    let lx = inside ? clamp((mouse.x - fx) / LOOK, -1, 1) + glance.x * drowsyGlance(idle) : 0;
+    let ly = inside ? clamp((mouse.y - fy) / LOOK, -1, 1) + glance.y * drowsyGlance(idle) : 0.6;
     lx = lx * (1 - sl) + Math.sin(t * 0.42) * 0.15 * sl;
     ly = ly * (1 - sl) + 0.55 * sl; // head droops
     if (food.active) {
@@ -1389,8 +1311,9 @@
     el.gloss.setAttribute("transform", `rotate(-22 ${g.px - W * 0.15} ${g.top + g.h * 0.13})`);
 
     // face: shifts toward the look direction, eyes squeeze together on the far side (head turn)
-    const r = Math.max(6, W * 0.018);
-    const spread = Math.max(W * 0.095, r * 5.4) * (1 - Math.abs(S.lookX.x) * 0.12) * (1 - clamp(S.near.x, 0, 1) * 0.06);
+    const r = W * FACE;
+    const u = W * 0.03; // for hearts, z's and gaps, which don't grow with the face
+    const spread = r * 5.4 * (1 - Math.abs(S.lookX.x) * 0.12) * (1 - clamp(S.near.x, 0, 1) * 0.06);
     const a = S.lookX.x * 0.5; // angle around the oval from its top
     const inset = r * (3.6 + Math.max(0, S.lookY.x) * 2.6 - Math.min(0, S.lookY.x) * -0.8);
     const cth = Math.cos(g.th), sth = Math.sin(g.th);
@@ -1515,9 +1438,9 @@
     let md;
     let mouthFill = "none";
     const mo = clamp(S.mouthOpen.x, 0, 1.2);
-    if ((chomp && chompOpen > 0.05) || huntOpen > 0.05) {
-      // wide open for the bite (a treat, or the cursor)
-      const open = chomp ? chompOpen : huntOpen;
+    if (chomp && chompOpen > 0.05) {
+      // wide open for the bite
+      const open = chompOpen;
       const tw = r * (0.6 + open * 1.1);
       const th2 = r * (0.3 + open * 1.3);
       md = `M ${mx - tw} ${my} a ${tw} ${th2} 0 1 0 ${tw * 2} 0 a ${tw} ${th2} 0 1 0 ${-tw * 2} 0`;
@@ -1565,8 +1488,10 @@
     const pop = clamp(talk.pop.x, 0, 1.3);
     if (pop > 0.01) {
       const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
-      const bx = clamp(faceX + spread * 0.2, 38, Math.max(38, vw - bw + 14 - (vw < 700 ? 84 : 12)));
-      const by = Math.max(topBar.getBoundingClientRect().bottom + 12 + bh, g.top - r * 3);
+      const tail = faceX + spread * 0.2;
+      const bx = clamp(tail, 38, Math.max(38, vw - bw + 14 - (vw < 700 ? 84 : 12)));
+      const by = Math.max(topBar.getBoundingClientRect().bottom + 12 + bh, g.top - u * 3);
+      bubble.style.setProperty("--tx", `${clamp(tail - bx + 26, 16, Math.max(16, bw - 30))}px`); // the tail stays over its head at the screen's edge
       bubble.style.opacity = Math.min(1, pop);
       bubble.style.transform = `translate(${bx - 26}px, ${by - bh}px) ${REDUCED ? "" : `scale(${0.6 + pop * 0.4}) rotate(${(1 - Math.min(1, pop)) * -6}deg)`}`;
     } else {
@@ -1589,12 +1514,12 @@
     const zOn = clamp((sleepAmt - 0.6) / 0.3, 0, 1);
     zs.forEach((z, i) => {
       const zp = REDUCED ? (i + 0.5) / 3 : (t * 0.32 + i / 3) % 1; // reduced motion: z's hold still
-      const zx = g.px + W * 0.07 + zp * W * 0.06 + Math.sin(zp * Math.PI * 2 + i) * r * 1.2;
-      const zy = g.top - r * 1.5 - zp * r * 14;
+      const zx = g.px + W * 0.07 + zp * W * 0.06 + Math.sin(zp * Math.PI * 2 + i) * u * 1.2;
+      const zy = g.top - u * 1.5 - zp * u * 14;
       const fade = Math.sin(zp * Math.PI);
       z.setAttribute("x", zx);
       z.setAttribute("y", zy);
-      z.setAttribute("font-size", r * (1.8 + zp * 2.4));
+      z.setAttribute("font-size", u * (1.8 + zp * 2.4));
       z.setAttribute("transform", `rotate(${-12 + zp * 18} ${zx} ${zy})`);
       z.setAttribute("opacity", zOn * fade * 0.75);
     });
@@ -1674,9 +1599,9 @@
         hearts.splice(i, 1);
         continue;
       }
-      const sc = r * 0.55 * hh.size * Math.min(1, age * 6) * (1 + age * 0.3);
-      const hx = hh.x + Math.sin(age * 5 + hh.drift) * r * 0.8 + hh.drift * age * r * 2;
-      const hy = hh.y - r * 2 - age * r * 9;
+      const sc = u * 0.55 * hh.size * Math.min(1, age * 6) * (1 + age * 0.3);
+      const hx = hh.x + Math.sin(age * 5 + hh.drift) * u * 0.8 + hh.drift * age * u * 2;
+      const hy = hh.y - u * 2 - age * u * 9;
       hh.el.setAttribute("transform", `translate(${hx} ${hy}) scale(${sc})`);
       hh.el.setAttribute("opacity", Math.min(1, (1.4 - age) * 1.6));
     }
