@@ -9,7 +9,7 @@ import "./products.css";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Software we make for ourselves, the same way we build for founders. See what’s out now and what’s still in the works.",
+    "Software we make for ourselves, the same way we build for founders. See what’s in the works.",
   alternates: { canonical: "/products" },
 };
 
@@ -147,29 +147,32 @@ export default function ProductsPage()
         </p>
       </header>
 
-      <section aria-labelledby="out-h">
-        <div className="sh-hd">
-          <h2 id="out-h">Out now</h2>
-          <small>Eye level</small>
-        </div>
-        <Shelf items={released} bay={tallest(released)}>
-          <div className="col yours">
-            <div className="bay">
-              <div className="gap">
-                <b>This spot is empty. Could be yours.</b>
-                <Link className="btn js-start" href="/start" data-curtain="#ffe100">
-                  Start a project
-                </Link>
-              </div>
-            </div>
-            <div className="plank" />
-            <p className="tk">
-              <b>Yours</b>
-              We can build it too.
-            </p>
+      {/* Hidden while nothing is marked released. The band at the end of the page makes the same offer as the empty spot. */}
+      {released.length > 0 ? (
+        <section aria-labelledby="out-h">
+          <div className="sh-hd">
+            <h2 id="out-h">Out now</h2>
+            <small>Eye level</small>
           </div>
-        </Shelf>
-      </section>
+          <Shelf items={released} bay={tallest(released)}>
+            <div className="col yours">
+              <div className="bay">
+                <div className="gap">
+                  <b>This spot is empty. Could be yours.</b>
+                  <Link className="btn js-start" href="/start" data-curtain="#ffe100">
+                    Start a project
+                  </Link>
+                </div>
+              </div>
+              <div className="plank" />
+              <p className="tk">
+                <b>Yours</b>
+                We can build it too.
+              </p>
+            </div>
+          </Shelf>
+        </section>
+      ) : null}
 
       <section aria-labelledby="wip-h">
         <div className="sh-hd">

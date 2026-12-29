@@ -17,7 +17,7 @@ export type CaseStudy = {
   when: string;
   took?: string;
   status: string;
-  /** Show its pictures sharp even while it’s in the works: charts and diagrams, not unfinished screens. */
+  /** Show its pictures sharp even while it’s in the works: charts, diagrams or an app people can already open, not unfinished screens. */
   clear?: boolean;
   url?: { href: string; label: string };
   picture: { src: string; alt: string };
@@ -151,7 +151,8 @@ export const cases: CaseStudy[] = [
     role: "Our own product",
     line: "Log your workouts, see your progress, and let Claude or ChatGPT read and log them for you.",
     when: "Apr 2026 → now",
-    status: "Released",
+    status: "In the works",
+    clear: true,
     url: { href: "https://tempo.clupai.com", label: "tempo.clupai.com" },
     picture: {
       src: "/products/tempo/dashboard.webp",
@@ -211,7 +212,8 @@ export const cases: CaseStudy[] = [
     role: "Our own product",
     line: "One list for your AI bots’ questions, drafts and alerts, where you answer and the bot that asked does the work.",
     when: "Dec 2026 → now",
-    status: "Live",
+    status: "In the works",
+    clear: true,
     url: { href: "https://digest.clupai.com", label: "digest.clupai.com" },
     picture: {
       src: "/products/digest/mac-list.webp",

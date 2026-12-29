@@ -13,7 +13,7 @@ export type Product = {
   image?: { src: string; alt: string };
   /** Large line for a product with no public screens to show. */
   poster?: string;
-  /** Show its picture sharp even while it’s in the works: a diagram, brand art or its public page, not an unfinished screen. */
+  /** Show its picture sharp even while it’s in the works: a diagram, brand art, its public page or an app people can already open, not an unfinished screen. */
   clear?: boolean;
   /** Its colour class: tone-blue, tone-red and so on, in inner.css. */
   tone: string;
@@ -25,9 +25,10 @@ export const products: Product[] = [
     tone: "tone-blue",
     name: "Tempo",
     line: "Log your workouts, see your progress, and let Claude or ChatGPT read and log them for you.",
-    status: "released",
+    status: "in-work",
     badge: "Free",
-    since: "Live since Aug 2026",
+    since: "Open to use since Aug 2026, and still being built",
+    clear: true,
     link: { href: "https://tempo.clupai.com", label: "Open Tempo" },
     caseSlug: "tempo",
     image: { src: "/products/tempo/dashboard.webp", alt: "Tempo’s dashboard." },
@@ -37,9 +38,10 @@ export const products: Product[] = [
     tone: "tone-red",
     name: "Digest",
     line: "One list for everything your AI bots need from you. You answer, and the bot that asked does the work.",
-    status: "released",
+    status: "in-work",
     badge: "Free",
-    since: "Live since Dec 2026",
+    since: "Open to use since Dec 2026, and still being built",
+    clear: true,
     link: { href: "https://digest.clupai.com", label: "Open Digest" },
     caseSlug: "digest",
     image: { src: "/products/digest/mac-list.webp", alt: "Digest on a Mac, with sample data: seven things waiting, and a draft reply open." },

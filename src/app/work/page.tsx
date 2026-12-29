@@ -77,7 +77,7 @@ export default function WorkPage()
             Our own products.
           </h2>
           <Link className="ln-u" href="/products">
-            See what’s released and what’s in the works
+            See what’s in the works
           </Link>
         </div>
         <div className="own-grid">
