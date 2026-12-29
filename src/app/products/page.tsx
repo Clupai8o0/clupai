@@ -139,7 +139,7 @@ export default function ProductsPage()
   return (
     <div className="pg tone-paper shelf-pg">
       <header className="sh-hero">
-        <h1>Proof we ship. Pull one.</h1>
+        <h1>What we’re building. Pull one.</h1>
         <p>
           <span className="how-d">Click</span>
           <span className="how-p">Tap</span> a box to open it.
