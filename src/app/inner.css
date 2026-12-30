@@ -73,7 +73,15 @@ body:has(.pg) .nav .btn { background: var(--navf, var(--paper)); color: var(--na
 .band-row { display: grid; grid-template-columns: minmax(0, 34em) auto; justify-content: space-between; align-items: end; gap: 28px; margin-top: 6vh; }
 
 /* Work */
-.work-head { padding: 10vh var(--pad) 12vh; }
+.work-head { position: relative; overflow: hidden; padding: 10vh var(--pad) 12vh; }
+.work-head > * { position: relative; }
+.work-soft { position: absolute !important; inset: 0; opacity: 0.9; }
+.work-soft img { object-position: 100% 50%; }
+
+@media (max-width: 1100px) {
+  .work-soft { opacity: 0.5; }
+}
+
 .work-head .g-state { max-width: 22em; margin-top: 5vh; }
 
 .chap {
@@ -259,6 +267,7 @@ body:has(.pg) .nav .btn { background: var(--navf, var(--paper)); color: var(--na
   .case-fig { aspect-ratio: 4 / 3; }
   .cg-grid { grid-template-columns: minmax(0, 1fr); }
   .cg-item--lead { aspect-ratio: 16 / 10; }
+  .work-soft { opacity: 0.42; }
   .hiw-conds { grid-template-columns: minmax(0, 1fr); }
   .hiw-cond { min-height: 130px; }
   .hiw-guar .g-state, .about-head .g-state { margin-left: 0; }

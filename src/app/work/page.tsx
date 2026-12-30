@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CloseBand from "@/components/close-band";
+import Soft from "@/components/soft";
 import { caseBySlug, earlierCases, productCases, type CaseStudy } from "@/data/cases";
 import { caseTone } from "@/data/tones";
 import "../inner.css";
@@ -24,6 +25,7 @@ export default function WorkPage()
   return (
     <div className="pg tone-ink work">
       <header className="work-head">
+        <Soft name="days" className="work-soft" eager />
         <h1 className="g-huge" data-squash>
           Work, with the dates on it.
         </h1>
