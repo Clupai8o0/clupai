@@ -10,6 +10,12 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Samridh Limbu may be named as founder. "I" is fine for Sam's own story (the founder section on /about), but identity statements ("a development agency in Melbourne") stay collective.
 - Every claim has to be true and checkable. The guarantee only ever applies as written in a signed agreement. No prices of ours on the site.
 
+# Mascot rules
+
+- The blue blob only ever shows **half its body**, peeking up from the bottom edge (see `branding/mascot/mascot-embed.html`). Never draw it fully out.
+- It **never has legs** (or arms). It moves by sliding along the edge, stretching up, sinking and squishing.
+- Sam, 26 Nov 2026, after rejecting three game comps that showed a full blob with legs.
+
 # Email design rules
 
 All transactional emails (lead, contact, audit confirmations) share one
